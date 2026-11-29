@@ -1,40 +1,103 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
+import { matches, recordText } from './model.mjs';
+const byId = id => document.getElementById(id);
+const elements = { group: byId('group'), options: byId('group-options'), query: byId('query'), status: byId('status'), results: byId('results'), more: byId('more') };
+const params = new URLSearchParams(location.search);
+let config, index, selectedGroup, records = [], matched = [], visible = 30, requestNumber = 0;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
 }
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
+function render() {
+  matched = records.filter(record => matches(record, elements.query.value));
+  elements.results.replaceChildren();
+  for (const record of matched.slice(0, visible)) {
+    const card = element('article', '', 'record');
+    card.append(element('h3', record.t), element('p', record.s));
+    const list = document.createElement('dl');
+    for (const [label, value] of record.d || []) list.append(element('dt', label), element('dd', value));
+    card.append(list);
     try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
-  });
+      const destination = new URL(record.l);
+      if (destination.protocol === 'https:') {
+        const link = element('a', 'Original source');
+        link.href = destination.href;
+        link.rel = 'noopener';
+        card.append(link);
+      }
+    } catch { /* An invalid source URL is omitted. */ }
+    elements.results.append(card);
+  }
+  const noun = matched.length === 1 ? 'record' : 'records';
+  elements.status.textContent = `${matched.length.toLocaleString('en-CA')} matching ${noun} in ${selectedGroup.name}. Showing ${Math.min(visible, matched.length).toLocaleString('en-CA')}.`;
+  elements.more.hidden = matched.length <= visible;
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+function currentGroup() {
+  const typed = elements.group.value.trim().toLocaleLowerCase('en-CA');
+  return index.groups.find(group => group.name.toLocaleLowerCase('en-CA') === typed || group.code.toLocaleLowerCase('en-CA') === typed);
+}
+async function loadGroup(group) {
+  if (!group) {
+    elements.status.textContent = 'Choose a place from the suggestions to load its records.';
+    elements.results.replaceChildren();
+    elements.more.hidden = true;
+    return;
+  }
+  const request = ++requestNumber;
+  elements.status.textContent = `Loading ${group.name}…`;
+  elements.results.replaceChildren();
+  elements.more.hidden = true;
+  try {
+    const response = await fetch(new URL(`./data/${group.file}`, import.meta.url));
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (request !== requestNumber) return;
+    if (!Array.isArray(data)) throw new Error('Unexpected data format');
+    selectedGroup = group;
+    elements.group.value = group.name;
+    records = data.map(record => ({ ...record, _search: recordText(record) }));
+    visible = 30;
+    render();
+  } catch (error) {
+    if (request === requestNumber) elements.status.textContent = `Could not load ${group.name}. Check your connection and select the place again.`;
+  }
+}
+let timer;
+elements.group.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const group = currentGroup();
+    if (group && group.code !== selectedGroup?.code) loadGroup(group);
+    else if (!group) {
+      requestNumber += 1;
+      elements.status.textContent = 'Choose a place from the suggestions to load its records.';
+      elements.results.replaceChildren();
+      elements.more.hidden = true;
+    }
+  }, 180);
+});
+elements.query.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => { if (currentGroup() && selectedGroup?.code === currentGroup().code) { visible = 30; render(); } }, 180);
+});
+elements.more.addEventListener('click', () => { visible += 30; render(); });
+try {
+  const [configResponse, indexResponse] = await Promise.all([fetch(new URL('./config.json', import.meta.url)), fetch(new URL('./data/index.json', import.meta.url))]);
+  if (!configResponse.ok || !indexResponse.ok) throw new Error('The catalogue could not be loaded');
+  [config, index] = await Promise.all([configResponse.json(), indexResponse.json()]);
+  byId('source-note').textContent = config.source_note;
+  byId('credit').textContent = config.credit;
+  byId('edition').textContent = `${index.count.toLocaleString('en-CA')} records. ${index.edition}. Retrieved ${index.retrieved}.`;
+  byId('source').href = index.source;
+  document.querySelector('label[for="group"]').textContent = config.label;
+  document.querySelector('label[for="query"]').textContent = config.search;
+  for (const group of index.groups) { const option = document.createElement('option'); option.value = group.name; elements.options.append(option); }
+  for (const [title, url] of config.related) { const link = element('a', title); link.href = url; byId('related').append(link); }
+  elements.query.value = params.get('q') ?? config.default_query;
+  const initial = index.groups.find(group => group.code === (params.get('area') || config.default_group)) || index.groups[0];
+  await loadGroup(initial);
+} catch (error) {
+  elements.status.textContent = 'The data catalogue could not be loaded. Reload the page to try again.';
+}

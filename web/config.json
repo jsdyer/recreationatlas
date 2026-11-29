@@ -1,0 +1,50 @@
+{
+  "label": "Community",
+  "search": "Facility, sport or address",
+  "default_group": "BC:Langley",
+  "default_query": "park",
+  "source_note": "Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary.",
+  "credit": "Statistics Canada and the local source providers, Open Government Licence – Canada. Listings may be incomplete or out of date.",
+  "related": [
+    [
+      "Public washrooms",
+      "https://coolcode.ca/restroomreach/"
+    ],
+    [
+      "Parks and trails",
+      "https://coolcode.ca/parkready/"
+    ]
+  ],
+  "examples": [
+    [
+      "langley-parks",
+      "Parks and recreation spaces in Langley, BC",
+      "BC:Langley",
+      "park"
+    ],
+    [
+      "halifax-pools",
+      "Pools and recreation facilities in Halifax",
+      "NS:Halifax",
+      "pool"
+    ],
+    [
+      "toronto-pools",
+      "Pools and recreation facilities in Toronto",
+      "ON:Toronto",
+      "pool"
+    ],
+    [
+      "vancouver-community-gardens",
+      "Community gardens in Vancouver",
+      "BC:Vancouver",
+      "gardening"
+    ],
+    [
+      "calgary-ice-rinks",
+      "Ice rinks and recreation facilities in Calgary",
+      "AB:Calgary",
+      "rink"
+    ]
+  ]
+}

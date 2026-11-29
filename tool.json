@@ -1,16 +1,22 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "recreationatlas",
+  "title": "Recreation Atlas",
+  "description": "Find recorded courts, fields, recreation spaces and parks in communities across Canada.",
+  "category": "places",
+  "tags": [
+    "sports",
+    "parks",
+    "facilities",
+    "recreation",
+    "Canada"
+  ],
+  "icon": "map",
+  "url": "/recreationatlas/",
+  "source": "https://github.com/jsdyer/recreationatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary."
   }
 }
