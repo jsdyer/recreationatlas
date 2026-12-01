@@ -3,7 +3,7 @@
 Find recorded courts, fields, recreation spaces and parks in communities across Canada. Free to use, without an account or ads. Searches run in your browser after the selected local data file loads.
 
 <!-- coolcode:guide -->
-Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. Statistics Canada and the local source providers, Open Government Licence – Canada. Listings may be incomplete or out of date.
+Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving.
 <!-- /coolcode:guide -->
 
 ## Data and attribution
@@ -18,4 +18,13 @@ Run `python3 scripts/refresh.py` to download and validate the source dataset and
 
 The source imports cover the published records and partition them by place where practical. The starting place, query, related links and static examples live in `web/config.json`. Change or add an example using the same group code and a query that produces real source records. Run the build again to regenerate the result pages and project sitemap. A saved example reflects the downloaded source edition and should be refreshed when the underlying records change.
 
-The application is static and needs no API key. No scheduled collector is configured. The selected source file is downloaded from CoolCode when a visitor chooses a place; the search query stays in the browser.
+The application is static and needs no API key. The national inventory refresh is manual. The separate Toronto collector checks daily. The selected source file is downloaded from CoolCode when a visitor chooses a place; the search query stays in the browser.
+
+
+## Toronto drop-in schedules
+
+Open [Toronto drop-in swim and skate times](https://coolcode.ca/recreationatlas/places/toronto-drop-in/) for the city’s published dates. The site defaults to sessions still scheduled today in Toronto. A past or future edition opens on an available date and labels its coverage. The facility directory remains available across Canada.
+
+The [City of Toronto drop-in dataset](https://open.toronto.ca/dataset/registered-programs-and-drop-in-courses-offering/) publishes separate course and location tables under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-license/). The collector joins location IDs, uses the original activity and age restrictions, and expands only matching weekdays between the start and end dates. Scheduled sessions can change and admission or capacity is confirmed by the operator.
+
+Run `python3 scripts/toronto_dropin.py` to refresh the Toronto snapshot. Review the source dates and regenerate the project with `python3 scripts/build.py`. The offline build emits one file per date, a venue directory, a small check-and-count file, the static example and its sitemap entry. The daily `dropin-refresh.yml` workflow also accepts manual dispatch and publishes via `pages.yml`. No key is needed. Changes to the city's section labels can be reviewed in `SECTIONS` in the collector.

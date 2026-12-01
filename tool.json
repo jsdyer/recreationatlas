@@ -1,7 +1,7 @@
 {
   "id": "recreationatlas",
   "title": "Recreation Atlas",
-  "description": "Find recorded courts, fields, recreation spaces and parks in communities across Canada.",
+  "description": "Find sports and recreation facilities across Canada and check published Toronto drop-in swim and skate times.",
   "category": "places",
   "tags": [
     "sports",
@@ -17,6 +17,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary."
+    "detail": "Statistics Canada’s national facility inventory and the City of Toronto’s drop-in schedules cover different places and dates. Toronto times come from the city’s dated swim and skate sections."
   }
 }

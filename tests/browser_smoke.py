@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -20,7 +21,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
                 page = browser.new_page(viewport={'width': 390, 'height': 844})
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))
@@ -33,6 +34,15 @@ def main():
                 page.wait_for_timeout(350)
                 assert page.locator('img').count() == 0
                 assert '0 matching records' in page.locator('#status').inner_text()
+                page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/places/toronto-drop-in/')
+                page.locator('#date').fill(page.locator('#date').get_attribute('min'))
+                page.locator('#timing').select_option('all')
+                page.locator('#kind').select_option('Swim')
+                page.wait_for_selector('#sessions article')
+                assert 'Toronto time' in page.locator('#status').inner_text()
+                page.locator('#search').fill('impossible-facility-placeholder')
+                assert '0 matching' in page.locator('#status').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()
         finally:

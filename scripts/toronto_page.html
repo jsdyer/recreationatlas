@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} | Recreation Atlas · CoolCode</title>
+<meta name="description" content="Find published lane swims, leisure swims, public skating and shinny by Toronto facility, date and local time. Check the course title, ages and start and finish times.">
+<link rel="canonical" href="{{URL}}"><link rel="stylesheet" href="../../style.css"><script type="module" src="../../toronto.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+<body data-tool-id="recreationatlas"><a class="skip" href="#main">Skip to schedule</a>
+<header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../../">Recreation Atlas</a></header>
+<main id="main"><h1>{{TITLE}}</h1><p class="intro">Find a lane swim, leisure skate or shinny session and check when it starts and finishes in Toronto local time.</p>
+<p>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+<section class="search-panel"><h2>Find a session</h2><div class="controls">
+<div><label for="date">Date in Toronto</label><input type="date" id="date" min="{{FIRST}}" max="{{LAST}}" value="{{EXAMPLE_DATE}}"></div>
+<div><label for="kind">Activity</label><select id="kind"><option value="">Swimming and skating</option><option>Swim</option><option>Skate</option></select></div>
+<div><label for="timing">Times to show</label><select id="timing"><option value="all">All times on selected date</option><option value="remaining">In progress or starting later today</option><option value="now">Scheduled at this moment</option></select></div>
+<div><label for="search">Facility, street, district or activity</label><input type="search" id="search" placeholder="e.g. Pam McConnell or shinny"></div>
+</div><p>Hours, ages and activity names come from the city schedule. Check the City of Toronto for cancellations, admission and space before you leave.</p>
+<p id="status" role="status">Loading the saved schedule…</p><div id="sessions" class="results"></div><button hidden id="more" type="button">Show more sessions</button></section>
+<section class="about-data"><h2>What the city scheduled for {{EXAMPLE_DATE}}</h2><p>The city listed {{EXAMPLE_COUNT}} swim and skate sessions that day. Examples from the saved schedule follow.</p><ul>{{EXAMPLES}}</ul></section>
+<section class="about-data"><h2>Dates and sources</h2><p>The saved files contain {{COUNT}} dated session listings across {{LOCATIONS}} Toronto locations, from {{FIRST}} through {{LAST}}. The city’s drop-in file was updated {{MODIFIED}}. CoolCode checked it on {{CHECKED}} (Toronto date).</p>
+<p>Only the city’s swim and skate drop-in sections are included. A scheduled session can change or fill up. Your filters stay in this browser. CoolCode downloads the selected date’s public schedule when you change the day.</p>
+<p><a href="{{SOURCE}}">City of Toronto schedule and location downloads</a> · <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a> · <a href="https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/">City recreation activities and updates</a> · <a href="../toronto-pools/">Toronto pool facilities</a></p></section></main></body></html>
