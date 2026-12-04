@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Import Statistics Canada's Open Database of Sports and Recreational Facilities."""
 import argparse
+from locations import read_points, pack
 from collections import defaultdict
 from datetime import datetime, timezone
 import hashlib
@@ -18,9 +19,10 @@ SOURCE = "https://www150.statcan.gc.ca/n1/pub/21-26-0002/212600022021001-eng.htm
 
 
 def import_file(path):
+    points = read_points(path)
     connection = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
-    query = 'SELECT id, source_id, provider, name, category, "group", type, address, prov_terr, csdname, amenities, ownership, status, accessible FROM odsrf_v2'
+    query = 'SELECT fid, id, source_id, provider, name, category, "group", type, address, prov_terr, csdname, amenities, ownership, status, accessible FROM odsrf_v2'
     groups = defaultdict(list)
     try:
         for row in connection.execute(query):
@@ -30,20 +32,23 @@ def import_file(path):
             name = row["name"] or row["type"] or "Unnamed facility"
             place = row["csdname"] or "Community not supplied"
             details = [[label, str(value)] for label, value in [("Facility type", row["type"]), ("Category", row["category"]), ("Address", row["address"]), ("Municipality", row["csdname"]), ("Source provider", row["provider"]), ("Source identifier", row["source_id"]), ("Accessibility", row["accessible"]), ("Amenities", row["amenities"]), ("Status", row["status"])] if value]
-            groups[(province, place)].append({"t": name, "s": f'{row["type"] or "Facility"} · {place}', "a": place, "d": details, "k": ' '.join(str(row[k] or '') for k in ("type", "category", "group", "address", "provider")), "l": SOURCE})
+            groups[(province, place)].append({"_point": points.pop(row["fid"]), "t": name, "s": f'{row["type"] or "Facility"} · {place}', "a": place, "d": details, "k": ' '.join(str(row[k] or '') for k in ("type", "category", "group", "address", "provider")), "l": SOURCE})
     finally:
         connection.close()
     if sum(map(len, groups.values())) < 200000 or not any(p == "BC" for p, _ in groups) or not any(p == "ON" for p, _ in groups):
         raise ValueError("The recreation inventory is unexpectedly small; previous data was kept")
     dest = ROOT / "web/data"
     dest.mkdir(parents=True, exist_ok=True)
+    locations = {}
     entries = []
     for (province, place), records in sorted(groups.items()):
         records.sort(key=lambda r: (r["a"], r["t"]))
         code = f"{province}:{place}"
         filename = hashlib.sha256(code.encode()).hexdigest()[:16] + ".json"
+        locations[filename] = [row.pop("_point") for row in records]
         atomic_json(dest / filename, records)
         entries.append({"code": code, "name": f"{place}, {province}", "file": filename, "count": len(records)})
+    pack(dest, locations)
     atomic_json(dest / "index.json", {"groups": entries, "count": sum(map(len, groups.values())), "retrieved": datetime.now(timezone.utc).date().isoformat(), "edition": "Statistics Canada Open Database of Sports and Recreational Facilities, version 2 (2026)", "source": SOURCE})
     print(f'Saved {sum(map(len, groups.values())):,} facility records')
 

@@ -3,8 +3,13 @@
 Find recorded courts, fields, recreation spaces and parks in communities across Canada. Free to use, without an account or ads. Searches run in your browser after the selected local data file loads.
 
 <!-- coolcode:guide -->
-Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving.
+Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving.
 <!-- /coolcode:guide -->
+
+## Street map
+The optional map uses a local copy of Leaflet 1.9.4 (licence in `web/vendor/LEAFLET-LICENSE`). Opening it requests street tiles from OpenStreetMap, which receives the viewed area and your IP address. Following a direct OpenStreetMap link shares that point. Search text stays in your browser unless you share the search URL. No device location permission is requested.
+
+All filtered records with usable Canadian coordinates appear, including matches beyond the first page of cards. A number groups nearby pins at the current zoom. Records without coordinates remain searchable. Locations are source estimates and may identify a site rather than a particular entrance. Check access and status with the publisher.
 
 ## Data and attribution
 
@@ -12,7 +17,9 @@ Statistics Canada’s 2026 version of the Open Database of Sports and Recreation
 
 ## Refresh and publication
 
-Run `python3 scripts/refresh.py` to download and validate the source dataset and regenerate `web/data/`. The optional `--file` argument for file-based sources accepts a previously downloaded official dataset. Public Art Atlas also accepts `--vancouver`, `--artists` and `--montreal` for local source files. The national recreation download is approximately 269 MB and is processed locally. Failed source validation stops the refresh. Inspect the resulting changes, run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py`. Commit the source and data updates, then push `main`; the Pages workflow builds and publishes the site.
+Install GDAL with SQLite spatial functions (`gdal-bin` on Debian) for the manual inventory import. The importer uses ST_PointOnSurface on each original geometry and transforms EPSG:3347 to longitude and latitude. The build checks each community file against the SHA-256 saved with its compressed coordinates in `web/data/locations`, then adds the matching locations to the published community file. Keep the inventory and coordinates together when updating. Ordinary builds and Toronto updates do not need GDAL.
+
+Run `python3 scripts/refresh.py` to download and validate the source dataset and regenerate `web/data/`. The optional `--file` argument for file-based sources accepts a previously downloaded official dataset. The national recreation download is approximately 269 MB and is processed locally. Failed source validation stops the refresh. Inspect the resulting changes, run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py`. Commit the source and data updates, then push `main`; the Pages workflow builds and publishes the site.
 
 ## Expand or customize
 

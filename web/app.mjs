@@ -1,3 +1,4 @@
+import { addMapLinks, resetMap, updateMap } from './atlas-map.mjs';
 import { matches, recordText } from './model.mjs';
 const byId = id => document.getElementById(id);
 const elements = { group: byId('group'), options: byId('group-options'), query: byId('query'), status: byId('status'), results: byId('results'), more: byId('more') };
@@ -10,26 +11,43 @@ function element(tag, text, className) {
   if (className) node.className = className;
   return node;
 }
-function render() {
+function renderCard(record, insideMap = false) {
+  const card = element('article', '', 'record');
+  card.append(element('h3', record.t), element('p', record.s));
+  const list = document.createElement('dl');
+  for (const [label, value] of record.d || []) list.append(element('dt', label), element('dd', value));
+  if (record.point) {
+    const shape = record.geometry.toLowerCase();
+    const location = shape === 'point' ? 'Published point' : 'One point on the recorded ' +
+      (shape.includes('polygon') ? 'area' : shape.includes('line') ? 'line' : 'site');
+    list.append(element('dt', 'Map location'), element('dd', location + '. Check the entrance before visiting.'));
+  }
+  card.append(list);
+  try {
+    const destination = new URL(record.l);
+    if (destination.protocol === 'https:') {
+      const link = element('a', 'Original source');
+      link.href = destination.href;
+      link.rel = 'noopener';
+      card.append(link);
+    }
+  } catch { /* An invalid source URL is omitted. */ }
+  addMapLinks(card, record, insideMap);
+  return card;
+}
+function render(more = false) {
+  if (!selectedGroup) return;
   matched = records.filter(record => matches(record, elements.query.value));
+  const share = new URL(location.pathname, location.origin);
+  share.searchParams.set('area', selectedGroup.code);
+  share.searchParams.set('q', elements.query.value.trim());
+  byId('share').href = share;
+  byId('share').hidden = false;
   elements.results.replaceChildren();
   for (const record of matched.slice(0, visible)) {
-    const card = element('article', '', 'record');
-    card.append(element('h3', record.t), element('p', record.s));
-    const list = document.createElement('dl');
-    for (const [label, value] of record.d || []) list.append(element('dt', label), element('dd', value));
-    card.append(list);
-    try {
-      const destination = new URL(record.l);
-      if (destination.protocol === 'https:') {
-        const link = element('a', 'Original source');
-        link.href = destination.href;
-        link.rel = 'noopener';
-        card.append(link);
-      }
-    } catch { /* An invalid source URL is omitted. */ }
-    elements.results.append(card);
+    elements.results.append(renderCard(record));
   }
+  if (!more) updateMap(matched, `${selectedGroup.name} · Catalogue retrieved ${index.retrieved}. Lines and areas use one representative point. Check access before visiting.`, renderCard);
   const noun = matched.length === 1 ? 'record' : 'records';
   elements.status.textContent = `${matched.length.toLocaleString('en-CA')} matching ${noun} in ${selectedGroup.name}. Showing ${Math.min(visible, matched.length).toLocaleString('en-CA')}.`;
   elements.more.hidden = matched.length <= visible;
@@ -39,12 +57,17 @@ function currentGroup() {
   return index.groups.find(group => group.name.toLocaleLowerCase('en-CA') === typed || group.code.toLocaleLowerCase('en-CA') === typed);
 }
 async function loadGroup(group) {
+  selectedGroup = null;
+  byId('share').hidden = true;
   if (!group) {
+    requestNumber++;
+    resetMap();
     elements.status.textContent = 'Choose a place from the suggestions to load its records.';
     elements.results.replaceChildren();
     elements.more.hidden = true;
     return;
   }
+  resetMap();
   const request = ++requestNumber;
   elements.status.textContent = `Loading ${group.name}…`;
   elements.results.replaceChildren();
@@ -64,25 +87,16 @@ async function loadGroup(group) {
     if (request === requestNumber) elements.status.textContent = `Could not load ${group.name}. Check your connection and select the place again.`;
   }
 }
-let timer;
 elements.group.addEventListener('input', () => {
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    const group = currentGroup();
-    if (group && group.code !== selectedGroup?.code) loadGroup(group);
-    else if (!group) {
-      requestNumber += 1;
-      elements.status.textContent = 'Choose a place from the suggestions to load its records.';
-      elements.results.replaceChildren();
-      elements.more.hidden = true;
-    }
-  }, 180);
+  const group = currentGroup();
+  if (!group || group.code !== selectedGroup?.code) loadGroup(group);
 });
+let timer;
 elements.query.addEventListener('input', () => {
   clearTimeout(timer);
-  timer = setTimeout(() => { if (currentGroup() && selectedGroup?.code === currentGroup().code) { visible = 30; render(); } }, 180);
+  timer = setTimeout(() => { visible = 30; render(); }, 180);
 });
-elements.more.addEventListener('click', () => { visible += 30; render(); });
+elements.more.addEventListener('click', () => { visible += 30; render(true); });
 try {
   const [configResponse, indexResponse] = await Promise.all([fetch(new URL('./config.json', import.meta.url)), fetch(new URL('./data/index.json', import.meta.url))]);
   if (!configResponse.ok || !indexResponse.ok) throw new Error('The catalogue could not be loaded');
@@ -95,7 +109,7 @@ try {
   document.querySelector('label[for="query"]').textContent = config.search;
   for (const group of index.groups) { const option = document.createElement('option'); option.value = group.name; elements.options.append(option); }
   for (const [title, url] of config.related) { const link = element('a', title); link.href = url; byId('related').append(link); }
-  elements.query.value = params.get('q') ?? config.default_query;
+  elements.query.value = params.get('q') ?? (params.has('area') ? '' : config.default_query);
   const initial = index.groups.find(group => group.code === (params.get('area') || config.default_group)) || index.groups[0];
   await loadGroup(initial);
 } catch (error) {
