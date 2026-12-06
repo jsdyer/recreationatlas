@@ -35,3 +35,11 @@ Open [Toronto drop-in swim and skate times](https://coolcode.ca/recreationatlas/
 The [City of Toronto drop-in dataset](https://open.toronto.ca/dataset/registered-programs-and-drop-in-courses-offering/) publishes separate course and location tables under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-license/). The collector joins location IDs, uses the original activity and age restrictions, and expands only matching weekdays between the start and end dates. Scheduled sessions can change and admission or capacity is confirmed by the operator.
 
 Run `python3 scripts/toronto_dropin.py` to refresh the Toronto snapshot. Review the source dates and regenerate the project with `python3 scripts/build.py`. The offline build emits one file per date, a venue directory, a small check-and-count file, the static example and its sitemap entry. The daily `dropin-refresh.yml` workflow also accepts manual dispatch and publishes via `pages.yml`. No key is needed. Changes to the city's section labels can be reviewed in `SECTIONS` in the collector.
+
+### Navigation on subpages
+
+Keep the CoolCode tool home link and search on independently opened records
+and guides. Pages without the shared layout use `/assets/tool-finder.js` alone,
+which adds no visit counter. After editing a template, run
+`python3 scripts/build.py` and publish through the existing main branch
+workflow. Check a nested page on CoolCode after deployment.
