@@ -32,6 +32,7 @@ def main():
                     route.abort()
                 page.route('https://tile.openstreetmap.org/**', fail_tile)
                 page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/')
+                assert page.locator('a[href="/rinkweather/"]').count() == 1
                 page.wait_for_selector('.record', timeout=30000)
                 assert 'matching record' in page.locator('#status').inner_text()
                 assert page.locator('#query').bounding_box()['y'] < 844

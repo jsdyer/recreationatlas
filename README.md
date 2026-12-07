@@ -4,6 +4,7 @@ Find recorded courts, fields, recreation spaces and parks in communities across 
 
 <!-- coolcode:guide -->
 Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving.
+For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions.
 <!-- /coolcode:guide -->
 
 ## Street map
@@ -27,6 +28,8 @@ The source imports cover the published records and partition them by place where
 
 The application is static and needs no API key. The national inventory refresh is manual. The separate Toronto collector checks daily. The selected source file is downloaded from CoolCode when a visitor chooses a place; the search query stays in the browser.
 
+
+[Rink Weather](https://coolcode.ca/rinkweather/) pairs historical Montréal opening reports with airport temperatures.
 
 ## Toronto drop-in schedules
 
