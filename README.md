@@ -1,20 +1,29 @@
 # Recreation Atlas
 
-Find recorded courts, fields, recreation spaces and parks in communities across Canada. Free to use, without an account or ads. Searches run in your browser after the selected local data file loads.
+Find recorded courts, fields, recreation spaces and parks in communities across Canada. Switch to [US · Recreation.gov](https://coolcode.ca/recreationatlas/?view=us) for a nationwide federal directory. Free to use, without an account or ads. Searches run in your browser after the selected local data file loads.
 
 <!-- coolcode:guide -->
 Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving.
 For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions.
+Switch to US · Recreation.gov to search by park, town, activity or listing ID. Filter by state, agency, activity or listing type. Find nearby starts a new search around the selected point. Distances are straight-line miles. Check dates, access and availability on Recreation.gov.
 <!-- /coolcode:guide -->
 
 ## Street map
 The optional map uses a local copy of Leaflet 1.9.4 (licence in `web/vendor/LEAFLET-LICENSE`). Opening it requests street tiles from OpenStreetMap, which receives the viewed area and your IP address. Following a direct OpenStreetMap link shares that point. Search text stays in your browser unless you share the search URL. No device location permission is requested.
 
-All filtered records with usable Canadian coordinates appear, including matches beyond the first page of cards. A number groups nearby pins at the current zoom. Records without coordinates remain searchable. Locations are source estimates and may identify a site rather than a particular entrance. Check access and status with the publisher.
+All filtered records with usable coordinates in the selected directory appear, including matches beyond the first page of cards. A number groups nearby pins at the current zoom. Records without coordinates remain searchable. Locations are source estimates and may identify a site rather than a particular entrance. Check access and status with the publisher.
 
 ## Data and attribution
 
 Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary. Statistics Canada and the local source providers, Open Government Licence – Canada. Listings may be incomplete or out of date. The displayed retrieval date records when CoolCode downloaded the dataset, rather than when each source record was originally observed.
+
+### US · Recreation.gov
+
+The [Recreation Information Database](https://ridb.recreation.gov/download) supplies facilities, areas and relationships. The [RIDB API](https://ridb.recreation.gov/docs) supplies activity and agency labels via GET /api/v1/activities and /api/v1/organizations, using the apikey header only in the collector. See the [RIDB agreement](https://ridb.recreation.gov/access-agreement-ridb). CoolCode runs independently. The site publishes a derived place index without private credentials, contact information, descriptions or media. It never forwards visitor queries to RIDB. Opening a listing link visits Recreation.gov and may include the listing name.
+
+The collector keeps enabled named facilities and recreation areas as separate records and joins activities and organizations by entity type and ID. ParentRecAreaID identifies the larger area, so a search for a park can also return its campgrounds. A physical address takes priority over a default address. The state filter uses that address even when it belongs to an office. Listings without a usable state remain under State unlisted. Missing coordinates, agency names or activities do not disqualify a listing. A few US-managed places are abroad. Unit counts include overnight and day-use campsite records by FacilityID, excluding management entries. Reservable is a directory flag. Only the operator can confirm openings on a specific date.
+
+The export date comes from the facilities file in the ZIP. Updated is the individual source record date. The checked timestamp in [status.json](https://coolcode.ca/recreationatlas/us-data/status.json) records successful collection in UTC. Older snapshots remain in Git history. A weekly refresh can include source edits and deletions, so counts vary.
 
 ## Refresh and publication
 
@@ -26,8 +35,14 @@ Run `python3 scripts/refresh.py` to download and validate the source dataset and
 
 The source imports cover the published records and partition them by place where practical. The starting place, query, related links and static examples live in `web/config.json`. Change or add an example using the same group code and a query that produces real source records. Run the build again to regenerate the result pages and project sitemap. A saved example reflects the downloaded source edition and should be refreshed when the underlying records change.
 
-The application is static and needs no API key. The national inventory refresh is manual. The separate Toronto collector checks daily. The selected source file is downloaded from CoolCode when a visitor chooses a place; the search query stays in the browser.
+The application is static. Visitors need no API key. The national inventory refresh is manual. The separate Toronto collector checks daily. The selected source file is downloaded from CoolCode when a visitor chooses a place; the search query stays in the browser.
 
+
+### US directory settings
+
+Add an example to `examples` in `web/ridb-config.json`, such as `["Oregon camping", {"state":"OR","type":"Campground"}]`. Adjust `pageSize` or the positive values in `radiusMiles` there. Filters follow all listings in the export. Search terms are matched locally across listing names, parent areas, towns, states, IDs, activities and agencies. Shared links store filters in the URL fragment. Find nearby clears the filters and uses the selected listing as the centre, with the first configured radius in miles. It excludes the selected listing and uses great-circle distance between published points. Apply optional filters after choosing a centre.
+
+To refresh, configure the Actions repository secret `RIDB_API_KEY` and run **Refresh Recreation.gov directory** from the Actions tab on main. The weekly Tuesday 09:19 UTC `ridb-refresh.yml` job runs `python3 scripts/ridb.py`, validates completeness and publishes `web/us-data/` through `pages.yml`. The job retains the previous snapshot on failure. Keep these files separate from the Canadian import. For local edits run the tests, build and browser check listed above, then push the reviewed changes to main and verify both tabs. To regenerate the guard, run `python3 scripts/add_schedule_guard.py --repository jsdyer/recreationatlas .github/workflows/dropin-refresh.yml .github/workflows/ridb-refresh.yml`.
 
 [Rink Weather](https://coolcode.ca/rinkweather/) pairs historical Montréal opening reports with airport temperatures.
 

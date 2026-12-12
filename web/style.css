@@ -4,3 +4,37 @@
 header,main,footer{width:min(100% - 2rem,68rem);margin:auto}header{display:flex;justify-content:space-between;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}a{color:#125b50;text-underline-offset:.18em;overflow-wrap:anywhere}main{padding:3rem 0}.eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.11em;font-weight:700}h1{font:clamp(2.7rem,6vw,4.6rem)/1 "Instrument Serif",Georgia,serif;margin:.65rem 0 1rem;letter-spacing:-.02em}.intro{font-size:1.15rem;max-width:48rem}h2{font-size:1.35rem;margin:.1rem 0 .8rem}.search-panel,.about-data,.sample-pages{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:clamp(1.1rem,3vw,2rem);margin:1.5rem 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:1rem}label{display:block;font-weight:700;margin-bottom:.35rem}input{width:100%;min-height:3rem;padding:.65rem .8rem;border:1px solid #78948a;border-radius:.4rem;background:#fff;color:var(--ink);font:inherit}.hint,#status{color:var(--muted)}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem 0}.record{border:1px solid var(--line);border-radius:.5rem;padding:1rem;background:#fbfdfc;min-width:0}.record h3{font-size:1.12rem;line-height:1.3;margin:0 0 .35rem;overflow-wrap:anywhere}.record p{margin:.2rem 0;color:var(--muted)}.record dl{margin:.7rem 0}.record dt{font-weight:700;margin-top:.5rem}.record dd{margin:0;overflow-wrap:anywhere}.record a{display:inline-block;margin-top:.4rem}button{min-height:2.8rem;padding:.6rem 1rem;border:0;border-radius:.35rem;background:var(--accent);color:white;font:600 1rem "DM Sans",sans-serif;cursor:pointer}footer{border-top:1px solid var(--line);padding:1.5rem 0}.about-data nav{display:flex;gap:1rem;flex-wrap:wrap}.skip{position:absolute;top:-8rem;background:white;padding:.7rem}.skip:focus{top:0}:focus-visible{outline:3px solid #ef9f43;outline-offset:3px}[hidden]{display:none!important}@media(max-width:42rem){main{padding:2rem 0}.controls,.results{grid-template-columns:1fr}header{font-size:.9rem}}
 
 select{width:100%;min-height:3rem;padding:.55rem;border:1px solid #78948a;border-radius:.4rem;background:#fff;color:var(--ink);font:inherit}
+
+.coverage{display:inline-flex;background:#deece6;border-radius:.55rem;padding:.25rem;margin:.1rem 0 .85rem;max-width:100%}
+.coverage a{display:flex;align-items:center;justify-content:center;padding:.55rem .9rem;font-weight:700;text-decoration:none;border-radius:.4rem;min-height:2.75rem;line-height:1.25}
+.coverage [aria-current]{color:white;background:var(--accent)}
+.coverage a:hover,.us-actions button:hover{text-decoration:underline}
+#us{margin-top:.25rem}
+.us-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem .8rem;margin:.9rem 0}
+.us-controls label{min-width:0}
+.us-controls select{display:block;font-weight:400;margin-top:.25rem;text-overflow:ellipsis}
+.us-check{display:flex;align-items:center;gap:.5rem}
+.us-check input{accent-color:var(--accent);width:1.15rem;min-height:1.15rem;flex:none}
+.us-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .8rem;margin-top:.65rem}
+#us-examples button{background:#e6f2ed;color:#125b50;padding:.45rem .7rem;min-height:2.25rem;font-size:.94rem}
+#us-status,#us summary{font-weight:700}
+#us .record{overflow-wrap:anywhere}
+#us .record a{margin-right:1rem}
+#us .record .us-detail{font-size:.9rem}
+#us summary{cursor:pointer}
+.us-about{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+@media(max-width:53rem){.us-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:42rem){.coverage{display:flex}.coverage a{flex:auto;font-size:.94rem;padding:.45rem .25rem}.intro{font-size:1rem}main{padding-top:1.5rem}.us-controls{font-size:.91rem}.us-controls select{font-size:1rem}.us-check{font-size:.94rem}}
+#us-nearby{background:#e6f2ed;border-radius:.5rem;padding:.8rem;margin-top:.5rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+#us-nearby strong{flex:1 1 12rem;overflow-wrap:anywhere}
+#us-nearby small{flex-basis:100%}
+#us-nearby label{margin-bottom:0}
+#us .us-actions .show-pin{margin:0}
+#us-edition{margin:.45rem 0 .8rem}
+@media(min-width:54rem){
+  #us-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center}
+  #us-fields>label:first-child,#us-query,.us-controls,#us-nearby,#us-examples{grid-column:1/-1}
+  #us-fields>label{margin:0}
+  #us-fields>.us-actions{margin-top:0}
+  .us-controls{margin:.4rem 0 .2rem}
+}

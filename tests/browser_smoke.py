@@ -60,6 +60,48 @@ def main():
                 assert page.locator('#results img').count() == 0
                 assert not page.locator('#map-tools').is_visible()
                 assert '0 matching records' in page.locator('#status').inner_text()
+                # Switch in place. A Canadian search survives a US search/map visit.
+                tilecount = len(tiles)
+                page.click('#us-link')
+                page.wait_for_selector('#us-results .record')
+                assert len(tiles) == tilecount
+                assert page.locator('#us-query').bounding_box()['y'] < 844
+                assert not page.locator('#canada').is_visible()
+                page.locator('#us-query').fill('Yosemite')
+                page.wait_for_function("document.querySelector('#us-share').hash.includes('Yosemite')")
+                assert page.locator('#us-results .record').count() >= 1
+                page.select_option('#us-type', 'Campground')
+                assert 'camping/campgrounds/' in page.locator('#us-results .record a').first.get_attribute('href')
+                page.set_viewport_size({'width': 320, 'height': 760})
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                site = page.locator('#us-results .record:has(.show-pin)').first
+                first_site = site.locator('h3').inner_text()
+                site.locator('.show-pin').click()
+                page.wait_for_selector('#us-map-selection h3')
+                assert page.locator('#us-map-selection h3').inner_text() == first_site
+                assert page.locator('#us-street-map .atlas-pin').count()
+                page.locator('#us-map-selection button').first.click()
+                assert first_site in page.locator('#us-origin').inner_text()
+                page.select_option('#us-radius', '50')
+                assert 'mi straight line' in page.locator('#us-results .record').first.inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.click('#us-map-toggle')
+                page.click('#us-reset')
+                page.select_option('#us-state', 'WA')
+                page.check('#us-reserve')
+                link = page.locator('#us-share').get_attribute('href')
+                page.click('#ca-link')
+                assert page.locator('#query').input_value() == '<img src=x onerror=alert(1)>'
+                page.click('#us-link')
+                assert page.locator('#us-state').input_value() == 'WA'
+                page.goto(link)
+                page.reload()
+                page.wait_for_selector('#us-results .record')
+                assert page.locator('#us-state').input_value() == 'WA' and page.locator('#us-reserve').is_checked()
+                page.locator('#us-query').fill('<img src=x onerror=alert(1)>')
+                page.wait_for_function("document.querySelector('#us-status').textContent.includes('No matches')")
+                assert not page.locator('#us-results img').count()
+                page.set_viewport_size({'width': 390, 'height': 844})
                 page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/places/toronto-drop-in/')
                 page.locator('#date').fill(page.locator('#date').get_attribute('min'))
                 page.locator('#timing').select_option('all')
@@ -73,7 +115,7 @@ def main():
                 browser.close()
         finally:
             server.shutdown()
-    print('Browser checks passed: default result, safe search and mobile layout')
+    print('Browser checks passed: Canadian and US searches, nearby results, shared links, map, schedules and mobile layout')
 
 if __name__ == '__main__':
     main()

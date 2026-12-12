@@ -1,0 +1,9 @@
+{
+  "pageSize": 24,
+  "radiusMiles": [10, 25, 50, 100],
+  "examples": [
+    ["Yosemite", {"q": "Yosemite"}],
+    ["Washington campgrounds", {"state": "WA", "type": "Campground"}],
+    ["Fishing in Alaska", {"state": "AK", "activity": "11"}]
+  ]
+}

@@ -1,14 +1,17 @@
 {
   "id": "recreationatlas",
   "title": "Recreation Atlas",
-  "description": "Map sports and recreation facilities across Canada by community and activity. Check published Toronto drop-in swim and skate times.",
+  "description": "Map recreation facilities across Canada, check Toronto drop-in times or find US campgrounds and parks on Recreation.gov.",
   "category": "places",
   "tags": [
     "sports",
     "parks",
     "facilities",
     "recreation",
-    "Canada"
+    "Canada",
+    "camping",
+    "United States",
+    "Recreation.gov"
   ],
   "icon": "map",
   "url": "/recreationatlas/",
@@ -17,6 +20,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada’s national facility inventory and the City of Toronto’s drop-in schedules cover different places and dates. Toronto times come from the city’s dated swim and skate sections."
+    "detail": "Canadian facilities come from Statistics Canada, Toronto swim and skate schedules from the city, and US listings from Recreation.gov’s weekly directory snapshot."
   }
 }

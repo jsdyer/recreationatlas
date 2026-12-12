@@ -1,8 +1,9 @@
-// Both inventories cover Canadian locations. Exclude placeholders and swapped axes.
+// RIDB also includes territories and overseas listings. Keep Canadian bounds for the domestic data.
 export function located(row) {
   const point = row.point;
-  return Array.isArray(point) && point.length === 2 && point.every(Number.isFinite)
-    && point[0] >= 41 && point[0] <= 84 && point[1] >= -142 && point[1] <= -52;
+  if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isFinite)) return false;
+  if (row.ridb) return point.every(n => n !== 0) && Math.abs(point[0]) <= 85 && Math.abs(point[1]) <= 180;
+  return point[0] >= 41 && point[0] <= 84 && point[1] >= -142 && point[1] <= -52;
 }
 
 // Bucket in projected world pixels so panning does not reshuffle groups.
