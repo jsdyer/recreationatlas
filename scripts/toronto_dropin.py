@@ -22,6 +22,14 @@ def clean(value):
     return '' if value in (None, 'None') else value.strip()
 
 
+def location_id(row):
+    # CKAN's _id numbers rows independently in each export.
+    key = clean(row.get('Location ID'))
+    if not key or key.casefold() in ('none', 'null'):
+        raise ValueError('Missing Toronto Location ID')
+    return key
+
+
 def minutes(hour, minute):
     h, m = int(hour), int(minute)
     if not 0 <= h <= 24 or not 0 <= m < 60 or (h == 24 and m):
@@ -32,14 +40,19 @@ def minutes(hour, minute):
 def parse_schedule(courses, locations):
     venues = {}
     for loc in locations:
+        key = location_id(loc)
+        if key in venues:
+            raise ValueError(f'Duplicate Toronto Location ID {key}')
         address = ' '.join(filter(None, [clean(loc[k]) for k in ('Street No', 'Street No Suffix', 'Street Name', 'Street Type', 'Street Direction')]))
-        venues[loc['Location ID']] = [loc['Location Name'], address, clean(loc['District'])]
+        venues[key] = [loc['Location Name'], address, clean(loc['District'])]
     used, days = {}, {}
     for row in courses:
         category = SECTIONS.get(row['Section'])
         if category is None:
             continue
-        venue = row['Location ID']
+        venue = location_id(row)
+        if venue not in venues:
+            raise ValueError(f'Unknown Toronto Location ID {venue} on a drop-in course')
         used[venue] = venues[venue]
         start = minutes(row['Start Hour'], row['Start Minute'])
         end = minutes(row['End Hour'], row['End Min'])
