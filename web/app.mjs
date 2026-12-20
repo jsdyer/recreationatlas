@@ -1,7 +1,11 @@
 import { addMapLinks, resetMap, updateMap } from './atlas-map.mjs';
-import { matches, recordText } from './model.mjs';
+import { matches, recordText, facilityType, typeCounts, nearbyNames } from './model.mjs';
 const byId = id => document.getElementById(id);
 const elements = { group: byId('group'), options: byId('group-options'), query: byId('query'), status: byId('status'), results: byId('results'), more: byId('more') };
+const type = byId('facility');
+const suggestions = byId('place-hints');
+const jump = byId('see-records');
+const clear = byId('clear-search');
 const params = new URLSearchParams(location.search);
 let config, index, selectedGroup, records = [], matched = [], visible = 30, requestNumber = 0;
 
@@ -37,10 +41,15 @@ function renderCard(record, insideMap = false) {
 }
 function render(more = false) {
   if (!selectedGroup) return;
-  matched = records.filter(record => matches(record, elements.query.value));
+  const filter = type.value;
+  matched = records.filter(record => (!filter || facilityType(record) === filter) && matches(record, elements.query.value));
+  clear.disabled = !filter && !elements.query.value;
+  jump.hidden = !matched.length;
+  jump.textContent = 'See ' + matched.length.toLocaleString('en-CA') + (matched.length === 1 ? ' record ↓' : ' records ↓');
   const share = new URL(location.pathname, location.origin);
   share.searchParams.set('area', selectedGroup.code);
   share.searchParams.set('q', elements.query.value.trim());
+  if (filter) share.searchParams.set('type', filter);
   byId('share').href = share;
   byId('share').hidden = false;
   elements.results.replaceChildren();
@@ -56,13 +65,32 @@ function currentGroup() {
   const typed = elements.group.value.trim().toLocaleLowerCase('en-CA');
   return index.groups.find(group => group.name.toLocaleLowerCase('en-CA') === typed || group.code.toLocaleLowerCase('en-CA') === typed);
 }
-async function loadGroup(group) {
+async function loadGroup(group, wanted = '') {
+  type.disabled = true;
+  type.replaceChildren(new Option('All types', ''));
+  jump.hidden = true;
+  suggestions.hidden = true;
+  suggestions.replaceChildren();
   selectedGroup = null;
   byId('share').hidden = true;
   if (!group) {
     requestNumber++;
     resetMap();
-    elements.status.textContent = 'Choose a place from the suggestions to load its records.';
+    const choices = nearbyNames(index.groups, elements.group.value);
+    for (const item of choices) {
+      const option = element('button', item.name);
+      option.type = 'button';
+      option.onclick = () => {
+        elements.group.value = item.name;
+        elements.query.focus({preventScroll:true});
+        loadGroup(item);
+      };
+      suggestions.append(option);
+    }
+    suggestions.hidden = !choices.length;
+    elements.status.textContent = elements.group.value.trim() && !choices.length
+      ? 'No matching community. Try part of the name or a province code.'
+      : 'Choose a place from the suggestions to load its records.';
     elements.results.replaceChildren();
     elements.more.hidden = true;
     return;
@@ -81,6 +109,12 @@ async function loadGroup(group) {
     selectedGroup = group;
     elements.group.value = group.name;
     records = data.map(record => ({ ...record, _search: recordText(record) }));
+    type.options[0].textContent = 'All types (' + records.length.toLocaleString('en-CA') + ')';
+    for (const [name, total] of typeCounts(records)) {
+      type.add(new Option(name + ' (' + total.toLocaleString('en-CA') + ')', name));
+    }
+    type.disabled = type.options.length === 1;
+    if ([...type.options].some(o => o.value === wanted)) type.value = wanted;
     visible = 30;
     render();
   } catch (error) {
@@ -88,10 +122,23 @@ async function loadGroup(group) {
   }
 }
 elements.group.addEventListener('input', () => {
+  if (!index) return;
   const group = currentGroup();
   if (!group || group.code !== selectedGroup?.code) loadGroup(group);
 });
 let timer;
+function applyFilters() {
+  clearTimeout(timer);
+  visible = 30;
+  render();
+}
+type.onchange = applyFilters;
+clear.onclick = () => {
+  type.value = '';
+  elements.query.value = '';
+  applyFilters();
+  elements.query.focus({preventScroll:true});
+};
 elements.query.addEventListener('input', () => {
   clearTimeout(timer);
   timer = setTimeout(() => { visible = 30; render(); }, 180);
@@ -111,7 +158,7 @@ try {
   for (const [title, url] of config.related) { const link = element('a', title); link.href = url; byId('related').append(link); }
   elements.query.value = params.get('q') ?? (params.has('area') ? '' : config.default_query);
   const initial = index.groups.find(group => group.code === (params.get('area') || config.default_group)) || index.groups[0];
-  await loadGroup(initial);
+  await loadGroup(initial, params.get('type') || '');
 } catch (error) {
   elements.status.textContent = 'The data catalogue could not be loaded. Reload the page to try again.';
 }

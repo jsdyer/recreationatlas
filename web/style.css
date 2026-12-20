@@ -38,3 +38,42 @@ select{width:100%;min-height:3rem;padding:.55rem;border:1px solid #78948a;border
   #us-fields>.us-actions{margin-top:0}
   .us-controls{margin:.4rem 0 .2rem}
 }
+
+/* Outdoor recreation directory */
+body[data-tool-id=recreationatlas]{--ink:#15392c;--paper:#f5f4e6;--accent:#125a44;--line:#b7c6b3}
+header {padding-block:.85rem;font-size:.93rem}
+main {padding:1rem 0}
+.park {background:#ffe9be url(./court.svg) right 1% center / 41% auto no-repeat;border-bottom:6px solid #e46c39;border-radius:1.1rem 1.1rem 0 0;padding:1.55rem 42% 1.25rem 1.6rem}
+.park h1 {font:850 clamp(2.3rem,5.2vw,4.2rem)/1.02 system-ui;letter-spacing:-.058em;margin:.55rem 0}
+.park .eyebrow{font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.park .intro{margin:.4rem 0;font-size:1.07rem}
+.park p{margin:.4rem 0}
+nav.coverage{margin:.9rem 0}
+nav.coverage a{padding-inline:1.2rem}
+#canada .search-panel{padding:clamp(.95rem,2.3vw,1.65rem);margin:0 0 1rem;border-top:4px solid var(--accent)}
+#canada .controls{grid-template-columns:1fr 1.05fr 1fr;align-items:end;gap:.85rem}
+#canada .controls>div{min-width:0}
+#facility{max-width:100%;min-height:3rem;display:block;width:100%;padding:.55rem .65rem;font:inherit;color:var(--ink);border:1px solid #78948a;border-radius:.4rem;background:white}
+.trail-actions,#place-hints{display:flex;align-items:center;gap:.5rem 1.15rem;flex-wrap:wrap;margin-top:.85rem;font-size:.95rem;font-weight:700}
+#place-hints{gap:.45rem}
+#place-hints button,#clear-search{border-radius:.5rem;padding:.45rem .8rem;font-size:.94rem}
+#clear-search{color:#144e40;background:#e3f2e6}
+#clear-search:disabled{opacity:.66;cursor:default}
+#see-records{background:#125a44;color:white;padding:.66rem .9rem;border-radius:.45rem;text-decoration:none}
+.trail-actions a:hover,#place-hints button:hover{text-decoration:underline}
+#status{font-weight:700;margin-bottom:.35rem}
+#hint{font-size:.92rem;margin-bottom:.4rem}
+#results .record{border-top:4px solid #21816a}
+#results .record h3{font-size:1.2rem}
+#results{scroll-margin-top:1.2rem}
+#canada>nav {font-size:.94rem;line-height:1.9}
+@media(max-width:780px){
+ #canada .controls{grid-template-columns:minmax(0,1fr)}
+ .park{padding:1rem;background-size:min(35%,10rem) auto;background-position:right .5rem top .75rem}
+ .park h1,.park .eyebrow{max-width:64%}
+ .park .eyebrow{font-size:.7rem;letter-spacing:.06em}
+ .park h1{font-size:clamp(1.76rem,7.9vw,2.85rem)}
+ .park .intro{font-size:1rem}
+ .coverage a{padding-inline:.55rem}
+ #share{display:inline-flex;align-items:center;min-height:40px}
+}

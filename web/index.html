@@ -4,18 +4,25 @@
 <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./atlas-map.css"><script type="module" src="./app.mjs"></script><script type="module" src="./ridb.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
 <header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source and instructions</a></header>
-<main id="main"><div class="eyebrow">RECREATION MAPS</div><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<main id="main"><div class="park"><div class="eyebrow">Parks, courts &amp; trails</div><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
 <nav class="coverage" aria-label="Choose a directory">
 <a id="ca-link" href="./" aria-current="page" aria-controls="canada">Canada</a>
 <a id="us-link" href="?view=us" aria-controls="us">US · Recreation.gov</a>
 </nav>
 <div id="canada">
-<nav aria-label="Schedules and skating history"><a href="./places/toronto-drop-in/">Toronto swim and skate times</a> · <a href="https://vancouver.ca/parks-recreation-culture/facilities-and-schedules.aspx">Vancouver city facility schedules</a> · <a href="https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities">Halifax Recreation drop-in timetables</a> · <a href="/rinkweather/">Montréal outdoor skating history and weather</a></nav>
-<section class="search-panel" aria-labelledby="search-heading"><h2 id="search-heading">Search the records</h2>
+
+<section class="search-panel" aria-labelledby="search-heading"><h2 id="search-heading">Find a place to play</h2>
 <div class="controls"><div><label for="group">Choose a place</label><input id="group" list="group-options" autocomplete="off"><datalist id="group-options"></datalist></div>
-<div><label for="query">Search records</label><input type="search" id="query" autocomplete="off"></div></div>
-<p class="hint" id="hint">Choose a place from the suggestions, then search its records.</p>
-<p><a id="share" hidden>Link to this search</a></p><p id="status" role="status" aria-live="polite">Loading the data catalogue…</p><div id="map-tools" hidden>
+<div><label for="query">Search records</label><input type="search" id="query" autocomplete="off"></div>
+<div><label for="facility">Facility type</label><select id="facility" disabled><option value="">All types</option></select></div></div>
+<div id="place-hints" hidden></div>
+<div class="trail-actions">
+<button id="clear-search" type="button">Clear search and type</button>
+<a href="#results" id="see-records" hidden>See matches ↓</a>
+<a id="share" hidden>Link to this search</a>
+</div>
+<p class="hint" id="hint">Select a community. Type counts cover the whole community. Add a search term to narrow the list.</p>
+<p id="status" role="status" aria-live="polite">Loading the data catalogue…</p><div id="map-tools" hidden>
 <div class="map-actions"><button type="button" id="map-toggle" aria-expanded="false" aria-controls="map-panel">Load street map</button><strong id="map-count"></strong></div>
 <small>Opening a map loads street tiles from OpenStreetMap, which receives your IP address and the area viewed. Search text stays here.</small>
 <div id="map-panel" hidden>
@@ -23,6 +30,7 @@
 <div id="street-map" role="region" aria-label="Matching locations. Use arrow keys to pan and plus or minus to zoom." tabindex="0"></div>
 <small id="map-caption"></small><p id="map-notice" role="status"></p><div id="map-selection" tabindex="-1"></div>
 </div></div>
+<nav aria-label="Schedules and skating history"><a href="./places/toronto-drop-in/">Toronto swim and skate times</a> · <a href="https://vancouver.ca/parks-recreation-culture/facilities-and-schedules.aspx">Vancouver city facility schedules</a> · <a href="https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities">Halifax Recreation drop-in timetables</a> · <a href="/rinkweather/">Montréal outdoor skating history and weather</a></nav>
 <div id="results" tabindex="-1" class="results"></div>
 <button type="button" id="more" hidden>Show more results</button><noscript>Enable JavaScript to search, or browse the sample pages below.</noscript></section>
 <!-- data-result-links -->

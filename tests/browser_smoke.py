@@ -38,6 +38,14 @@ def main():
                 assert page.locator('#query').bounding_box()['y'] < 844
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not tiles
+                page.click('#clear-search')
+                page.select_option('#facility', 'Park')
+                assert 'type=Park' in page.locator('#share').get_attribute('href')
+                assert page.locator('#results .record').count()
+                assert set(page.locator('#results .record dd:first-of-type').all_text_contents()) == {'Park'}
+                page.click('#clear-search')
+                page.fill('#query','park')
+                page.wait_for_function("document.querySelector('#share').href.includes('q=park')")
                 page.set_viewport_size({'width': 320, 'height': 760})
                 page.click('#map-toggle')
                 page.wait_for_selector('.atlas-pin')

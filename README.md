@@ -63,3 +63,7 @@ and guides. Pages without the shared layout use `/assets/tool-finder.js` alone,
 which adds no visit counter. After editing a template, run
 `python3 scripts/build.py` and publish through the existing main branch
 workflow. Check a nested page on CoolCode after deployment.
+
+### Community and facility filters
+
+In the Canadian directory, type part of a community name and choose one of the matching places. Accents are optional. Facility type uses the source’s exact facility field. Option counts are community totals before free-text search. Clear search and type keeps that community selected. The map, cards and shared link all use the same filters. The optional `type` parameter augments the existing `area` and `q` link. Switching communities resets the facility type.
