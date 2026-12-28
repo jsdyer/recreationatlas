@@ -119,6 +119,22 @@ def main():
                 page.locator('#search').fill('impossible-facility-placeholder')
                 assert '0 matching' in page.locator('#status').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                for width in (320, 1180):
+                    page.set_viewport_size({'width':width,'height':820})
+                    page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/prices/')
+                    page.wait_for_selector('#price-results article')
+                    assert page.locator('#price-results article').count()>0
+                    page.click('button:text("Split 15 ways")')
+                    assert '15 players' in page.locator('#headline').inner_text()
+                    page.fill('#search','imaginary-nonexistent-town')
+                    assert 'No matches' in page.locator('#summary').inner_text()
+                    page.click('button:text("Reset")')
+                    for kind in ('ski','clay','ice'):
+                        page.click(f'[data-kind="{kind}"]')
+                        page.wait_for_selector(f'#csv[href^="../data/prices/{kind}/"]')
+                        page.wait_for_selector('#price-results article')
+                        assert page.locator('#csv').get_attribute('href').startswith('../data/prices/'+kind+'/')
+                        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()
         finally:

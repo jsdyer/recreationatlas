@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from search_metadata import add_search_metadata
 from results_pages import build_results
 from locations import attach
+from price_page import publish_prices
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -106,6 +107,7 @@ def build(root=ROOT):
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
         attach(stage / "data")
+        publish_prices(stage, tool)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
         common = read_common_pages(root)

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare ice rental, ski lift and pottery prices in Canada · Recreation Atlas</title>
+<meta name="description" content="Compare hourly rink rates, adult lift tickets and pottery studio memberships across Canada. Check the operator, split ice time and compare dated prices.">
+<link rel="icon" href="../court.svg"><link rel="stylesheet" href="./prices.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./prices.mjs"></script></head>
+<body data-tool-id="recreationatlas">
+<a class="skip" href="#price-kind">Skip to activities</a>
+<header><a href="../">← Recreation Atlas</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
+<main>
+<section class="hero">
+<svg viewBox="0 0 460 190" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+<circle cx="333" cy="55" r="38" fill="#ffbd71"/>
+<path d="M0 177 110 86 143 111 230 18 344 132 422 54 495 138V200H0Z" fill="#70b8ae"/>
+<path d="m186 65 44-47 45 45-31-11-15 19-17-20zM85 107l25-21 20 16-18-4-6 11zM387 89l35-35 25 28-21-8-11 12-6-8z" fill="#fff3dc"/>
+<path d="M0 186Q140 95 260 148T480 95V200H0Z" fill="#3e8d84"/>
+<path d="M80 190q97-48 181-21t199-49v70Z" fill="#a0d5cd"/>
+<path d="M90 14Q210 94 470 29M300 64v13h20m-21 0v14m5-13v8h20m-172-44v13h19m-20 0v14m5-13v8h20" stroke="#f3f6dd" stroke-width="3"/>
+<g fill="#114c4e"><path id="pine" d="m379 116-15 37h7l-11 23h16v14h6v-14h17l-12-23h7Z"/><use href="#pine" x="33" y="-8"/><use href="#pine" x="59" y="8"/><use href="#pine" x="-220" y="22"/></g>
+</svg>
+<div class="wordmark">Recreation Atlas &nbsp; / &nbsp; Canada</div>
+<h1>Recreation prices</h1>
+<p>Compare a sheet of ice, a day on the slopes or a month in a pottery studio.</p>
+<small data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
+</section>
+<nav id="price-kind" aria-label="Choose an activity">
+<a href="#ice" data-kind="ice" aria-current="page">Ice rentals</a>
+<a href="#ski" data-kind="ski">Lift tickets</a>
+<a href="#clay" data-kind="clay">Pottery</a>
+</nav>
+<form id="filters" role="search">
+<label>Find a place<input type="search" id="search" placeholder="Town or venue" autocomplete="off" maxlength="90"></label>
+<label>Province or territory<select id="province"><option value="">All regions</option></select></label>
+<label>Compare<select id="rate"></select></label>
+<label id="split">Players sharing ice<input type="number" id="players" min="1" step="1" max="999" value="1" inputmode="numeric"></label>
+</form>
+<div class="examples" id="examples"></div>
+<div class="reading"><div><h2 id="headline">One hour of ice</h2><p id="summary" role="status">Loading archived prices…</p></div><a id="median" href="#price-results"></a></div>
+<p id="scope"></p>
+<div class="editions">
+<label>Saved edition<select id="edition"></select></label><label>Compare with<select id="baseline"></select></label>
+<label>Order by<select id="order"><option value="asc">Lowest price</option><option value="desc">Highest price</option><option value="name">Place name</option><option value="change">Largest change</option></select></label>
+</div>
+<p id="change"></p>
+<div id="price-results" tabindex="-1"></div>
+<div class="more"><button type="button" id="more" hidden>Show more</button><a href="#price-kind">Back to filters ↑</a></div>
+<section class="notes"><h2>About the prices</h2>
+<p id="dates"></p><p><a id="csv" hidden download>Download this edition (CSV)</a> &nbsp; <a id="previous" hidden download>Earlier CSV</a></p>
+<p>All prices are in Canadian dollars. The median is the middle price among matches with a value, averaging the middle two when needed. These are selected listings with online prices, not a national sample. Check the operator before booking.</p>
+<p>CoolCode checks for new editions daily and saves changes, including updated verification dates. Dates on rows are Meadow Trove’s checks. Dates on editions use Halifax time. A change shows when we observed a different figure, which may reflect a correction. We match the same place, name, province and rate with comparable terms. A renamed or missing listing does not mean a closure.</p>
+<p>Filters and calculations stay in this tab. Opening a source takes you to its publisher. CSV files are the original downloads. Comparisons and display adapted from <a href="https://meadowtrove.com/open-data">Meadow Trove</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<ul><li><a href="https://ice.meadowtrove.com/minor-hockey-ice-rates/">Ice Rental Real Prices</a> · hourly rates</li>
+<li><a href="https://ski.meadowtrove.com/canada/">Ski Hill Real Prices</a> · adult day tickets</li>
+<li><a href="https://clay.meadowtrove.com/">Pottery Studio Real Prices</a> · membership plans</li></ul>
+<nav><a href="/marketweekend/vendor-fees/">Compare market booth fees →</a> · <a href="/rinkweather/">Outdoor rink history</a> · <a href="https://github.com/jsdyer/recreationatlas">Source code</a> · <a href="/report/?tool=recreationatlas">Report an issue</a></nav>
+</section>
+</main></body></html>

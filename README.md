@@ -6,6 +6,7 @@ Find recorded courts, fields, recreation spaces and parks in communities across 
 Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving.
 For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions.
 Switch to US · Recreation.gov to search by park, town, activity or listing ID. Filter by state, agency, activity or listing type. Find nearby starts a new search around the selected point. Distances are straight-line miles. Check dates, access and availability on Recreation.gov.
+Open Recreation prices to compare an hour of ice, an adult ski day or a pottery membership. Select a province and a rate, split ice time across players and check earlier captures for changes. Prices and eligibility come from selected operators via Meadow Trove.
 <!-- /coolcode:guide -->
 
 ## Street map
@@ -67,3 +68,17 @@ workflow. Check a nested page on CoolCode after deployment.
 ### Community and facility filters
 
 In the Canadian directory, type part of a community name and choose one of the matching places. Accents are optional. Facility type uses the source’s exact facility field. Option counts are community totals before free-text search. Clear search and type keeps that community selected. The map, cards and shared link all use the same filters. The optional `type` parameter augments the existing `area` and `q` link. Switching communities resets the facility type.
+
+## Recreation prices
+
+[Compare ice, tickets and studio plans](https://coolcode.ca/recreationatlas/prices/). The initial capture comprises 106 arena or municipal rate listings, 78 ski hills and 82 studio plans. Click a location's operator link for the actual conditions. The datasets represent selected published listings. No assumptions about missing prices, complete provincial coverage or a national average are appropriate. For example, Vancouver's $130.56 prime minor-sport entitlement rate divided among 15 players is $8.70 each before tax. West End Rink has a separate rate. Youth and general rates have different eligibility and time windows.
+
+Original CSVs from [Meadow Trove](https://meadowtrove.com/open-data) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with independent collection dates and operator links. Credit [Ice Rental Real Prices](https://ice.meadowtrove.com/minor-hockey-ice-rates/), [Ski Hill Real Prices](https://ski.meadowtrove.com/canada/) and [Pottery Studio Real Prices](https://clay.meadowtrove.com/). CoolCode sorts, indexes and adapts the tables, computes medians, divides posted hourly prices by the selected number of players and compares editions. Ski ticket bounds use posted prices. Studio monthly equivalents come from Meadow Trove and can include tax when explicitly extra. No monthly estimate is made for an unknown period. Different plans can have very different inclusions. The initial ski coverage excludes Quebec and southern Ontario.
+
+### Expand or customize price coverage
+
+The price-refresh workflow checks daily at 11:17 UTC or via Run workflow. Run `python3 scripts/prices.py` from the checkout to check the publisher manually. For a new archive only, `--seed DIR` reads the original named downloads. Review the URL patterns and required columns in `scripts/prices.py` when the publisher changes format. No venue allowlist is needed. The collector discovers season-specific links on the source page and rejects missing files, duplicate keys, invalid prices, older editions or coverage losses above 15%. It validates all three inputs together before writing. Review unexpected drops or format changes before adjusting those checks. The normal build is offline.
+
+The current status at `web/data/prices/status.json` records the UTC check time. Each distinct edition saves the original CSV and a sorted JSON copy in its activity folder. Stable filenames include the Halifax capture date and a content fingerprint. Identical data in a different row order do not create an edition. A new source check date can create a new edition without a price change. Select an edition and an older baseline to compare like-for-like prices. Matching uses province, town and venue name with a fixed rate field. Changed plan, tax, season-label or eligibility text prevents a numeric change. A missing match can be a rename. An observed change can be a correction. No history is extrapolated before the first download.
+
+Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py`. Commit all new archive files with the index. Push main for a Pages deployment. Automated refreshes commit verified data and dispatch pages.yml. The schedule guard includes all three collectors.

@@ -1,0 +1,47 @@
+:root{--ink:#123b3c;--accent:#046359;--bg:#f6f6ee;--line:#c9d6ce;--soft:#e1ede6;--rust:#903910;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main,header{width:min(1050px,94%);margin:auto}
+header,.more,.reading,.topline,.line{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header{padding:1rem 0;font-weight:700}
+a{color:var(--accent);text-underline-offset:.18em}
+.skip{position:absolute;top:-100px}.skip:focus{top:0;background:white;z-index:3}
+:focus-visible{outline:3px solid #e17c20;outline-offset:3px}
+.hero{position:relative;isolation:isolate;background:#114c4e;color:white;border-radius:20px;padding:26px 4%;overflow:hidden}
+.hero svg{position:absolute;right:0;bottom:0;max-width:48%;height:100%;z-index:-1}
+.hero a{color:inherit}.hero p{max-width:54%;font-size:1.1rem;margin:.4rem 0 .6rem}.hero small{color:#d0ebe3}
+.wordmark{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#ffcb86;font-weight:700}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(2rem,5vw,3.25rem);margin-top:.4rem}
+h2{font-size:clamp(1.35rem,3vw,1.8rem)}
+#price-kind{display:flex;gap:.5rem;margin:1rem 0;scroll-margin-top:4.5rem}
+#price-kind a,button{display:inline-flex;justify-content:center;align-items:center;background:white;color:var(--ink);border:1px solid var(--line);font:inherit;font-weight:650;cursor:pointer;border-radius:30px;padding:.55rem 1.1rem;min-height:44px;text-decoration:none}
+#price-kind [aria-current],button:hover,#price-kind a:hover{background:var(--accent);color:white;border-color:var(--accent)}
+form,.editions{display:grid;gap:.8rem;grid-template-columns:1.35fr 1fr 1fr .9fr}
+form:has(#split[hidden]){grid-template-columns:1.35fr 1fr 1fr}
+label{font-weight:650;font-size:.87rem;display:grid;gap:.3rem;min-width:0}
+input,select{background:white;font:400 1rem/1.3 system-ui;color:var(--ink);padding:.65rem;min-height:44px;border:1px solid #93aba4;border-radius:.6rem;width:100%;min-width:0}
+.examples{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.55rem 0 1rem}
+.examples button{background:var(--soft);font-size:.85rem;border:0;min-height:36px;padding:.45rem .85rem}
+.examples button:hover{background:var(--accent)}
+.reading{border-top:1px solid var(--line);padding-top:1rem}
+#summary,#change,#scope,.notes p,.terms,.town{font-size:.92rem;color:#3d5958;margin-top:.35rem}
+#median{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:750;text-align:right;font-size:1.1rem}
+#scope{max-width:92ch}.editions{grid-template-columns:1fr 1fr 1fr;margin-top:1rem}
+#change{margin:.6rem 0 .75rem}
+article{border:1px solid var(--line);background:white;border-radius:.85rem;margin-bottom:.65rem;padding:1rem 1.25rem;scroll-margin-top:5rem;overflow-wrap:anywhere}
+h3{line-height:1.25;font-size:1.1rem}.town{margin:0}.value{font-weight:750;font-size:1.42rem;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:8px;background:#e1eee9;margin:.65rem 0;position:relative;overflow:hidden}
+.bar i{display:block;border-radius:8px;height:100%;background:#16816f}.bar b{position:absolute;width:3px;background:#aa4b17;top:0;height:100%}
+.line{font-size:.86rem;margin-top:.4rem;flex-wrap:wrap;gap:.35rem}.diff{color:var(--rust);font-weight:650;font-size:.9rem;margin-top:.4rem}
+.more{margin:1rem 0}.notes{margin:1.7rem 0 4rem;padding:1.5rem;border-radius:1rem;background:var(--soft)}.notes p{margin:.75rem 0;max-width:90ch}
+[hidden]{display:none!important}#price-results{scroll-margin-top:5rem}
+@media(max-width:740px){
+header{padding:.65rem 0;font-size:.9rem}
+.hero{padding:1rem;border-radius:.9rem}.hero svg{opacity:.35;max-width:60%}.hero p{max-width:95%;font-size:1rem}.hero small{font-size:.76rem;color:white}.wordmark{font-size:.68rem}
+form,form:has(#split[hidden]),.editions{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+form:has(#split[hidden]) label:first-child,.editions label:last-child{grid-column:1/-1}
+#price-kind{gap:.3rem;margin:.65rem 0}#price-kind a{font-size:.92rem;padding:.45rem .35rem;flex:1;white-space:nowrap}
+.examples{gap:.35rem}.examples button{font-size:.8rem;padding:.35rem .65rem}.reading{align-items:flex-start;flex-wrap:wrap;gap:.25rem}
+#median{font-size:1rem}.topline{align-items:flex-start;gap:.45rem}.value{font-size:1.16rem}
+h3{font-size:1rem}article,.notes{padding:.85rem}.terms,#summary,#scope,#change{font-size:.86rem}
+}

@@ -1,0 +1,1 @@
+web/data/prices/*/*.csv -text whitespace=cr-at-eol

@@ -77,3 +77,5 @@ nav.coverage a{padding-inline:1.2rem}
  .coverage a{padding-inline:.55rem}
  #share{display:inline-flex;align-items:center;min-height:40px}
 }
+
+nav.coverage{flex-wrap:wrap}nav.coverage a{min-width:0;overflow-wrap:anywhere;text-align:center}
