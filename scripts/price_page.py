@@ -11,13 +11,29 @@ NAMES = {'ice':'Hourly ice rentals', 'history':'Ice rates by fee year',
          'ski':'Adult ski lift tickets', 'rentals':'Ski set rentals',
          'snowshoes':'Snowshoe lenders', 'clay':'Pottery memberships'}
 
+def version_prices(folder: Path, page: str):
+    """Keep the tab list, controller, comparison code and archive index in sync."""
+    def version(text, url, path):
+        if text.count(url) != 1:
+            raise ValueError(f'Expected one price resource reference: {url}')
+        revision = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+        return text.replace(url, f'{url}?v={revision}')
+
+    script = folder / 'prices.mjs'
+    controller = version(script.read_text(), './model.mjs', folder / 'model.mjs')
+    controller = version(controller, 'status.json', folder.parent / 'data/prices/status.json')
+    script.write_text(controller)
+    page = version(page, './prices.mjs', script)
+    return version(page, './prices.css', folder / 'prices.css')
+
+
 def publish_prices(stage: Path, tool):
     directory = stage / 'data/prices'
     if not directory.exists():
         return
     status = json.loads((directory/'status.json').read_text())
     path = stage/'prices/index.html'
-    page = path.read_text()
+    page = version_prices(path.parent, path.read_text())
     base = 'https://coolcode.ca' + tool['url']
     datasets = []
     samples = []

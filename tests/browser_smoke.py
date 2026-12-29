@@ -121,8 +121,12 @@ def main():
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 for width in (320, 1180):
                     page.set_viewport_size({'width':width,'height':820})
+                    page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/prices/#history')
+                    page.wait_for_selector('#csv[href^="../data/prices/history/"]')
+                    assert page.locator('#headline').inner_text() == 'Ice fees by year'
                     page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/prices/')
-                    page.wait_for_selector('#price-results article')
+                    page.click('[data-kind="ice"]')
+                    page.wait_for_selector('#csv[href^="../data/prices/ice/"]')
                     assert page.locator('#price-results article').count()>0
                     page.click('button:text("Split 15 ways")')
                     assert '15 players' in page.locator('#headline').inner_text()

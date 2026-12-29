@@ -6,6 +6,35 @@ import tempfile
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 from prices import refresh, sources, OUTPUT, published_counts, TABLES
+from price_page import version_prices
+
+
+class PricePageTests(unittest.TestCase):
+    def test_new_table_or_model_invalidates_cached_controller(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'prices'
+            shutil.copytree(OUTPUT.parents[1] / 'prices', folder)
+            status = Path(tmp) / 'data/prices/status.json'
+            status.parent.mkdir(parents=True)
+            status.write_text('first edition')
+            script = folder / 'prices.mjs'
+            template = script.read_text()
+            page = (folder / 'index.html').read_text()
+            def build():
+                script.write_text(template)
+                return version_prices(folder, page)
+            first = build()
+            self.assertEqual(first, build())
+            self.assertIn('prices.css?v=', first)
+            self.assertIn('prices.mjs?v=', first)
+            self.assertIn('model.mjs?v=', script.read_text())
+            self.assertIn('status.json?v=', script.read_text())
+            status.write_text('second edition')
+            second = build()
+            self.assertNotEqual(first, second)
+            (folder / 'model.mjs').write_text('// changed')
+            self.assertNotEqual(second, build())
 
 class PriceTests(unittest.TestCase):
     def setUp(self):
