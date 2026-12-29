@@ -13,7 +13,7 @@ a{color:var(--accent);text-underline-offset:.18em}
 .wordmark{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#ffcb86;font-weight:700}
 h1,h2,h3,p{margin:0}h1,h2{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(2rem,5vw,3.25rem);margin-top:.4rem}
 h2{font-size:clamp(1.35rem,3vw,1.8rem)}
-#price-kind{display:flex;gap:.5rem;margin:1rem 0;scroll-margin-top:4.5rem}
+#price-kind{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin:1rem 0;scroll-margin-top:4.5rem}
 #price-kind a,button{display:inline-flex;justify-content:center;align-items:center;background:white;color:var(--ink);border:1px solid var(--line);font:inherit;font-weight:650;cursor:pointer;border-radius:30px;padding:.55rem 1.1rem;min-height:44px;text-decoration:none}
 #price-kind [aria-current],button:hover,#price-kind a:hover{background:var(--accent);color:white;border-color:var(--accent)}
 form,.editions{display:grid;gap:.8rem;grid-template-columns:1.35fr 1fr 1fr .9fr}
@@ -35,13 +35,29 @@ h3{line-height:1.25;font-size:1.1rem}.town{margin:0}.value{font-weight:750;font-
 .line{font-size:.86rem;margin-top:.4rem;flex-wrap:wrap;gap:.35rem}.diff{color:var(--rust);font-weight:650;font-size:.9rem;margin-top:.4rem}
 .more{margin:1rem 0}.notes{margin:1.7rem 0 4rem;padding:1.5rem;border-radius:1rem;background:var(--soft)}.notes p{margin:.75rem 0;max-width:90ch}
 [hidden]{display:none!important}#price-results{scroll-margin-top:5rem}
+.years{list-style:none;margin:0;padding:0}
+.years li{display:grid;grid-template-columns:4rem 1fr auto;align-items:start;gap:1rem;border-top:1px solid var(--line);margin-top:.75rem;padding-top:.75rem}
+.years li>b{font-size:1.12rem;font-variant-numeric:tabular-nums}
+.years .line{justify-content:flex-start;gap:.45rem 1rem}
+.cost{text-align:right}
+.badge{display:inline-block;flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;background:var(--soft);color:var(--accent);border-radius:1rem;padding:.22rem .6rem}
+.proposed{background:#ffebce;color:var(--rust)}
+.editions:has(#versus[hidden]){grid-template-columns:repeat(2,minmax(0,21rem))}
+.editions:has(#sort[hidden]){grid-template-columns:minmax(0,21rem)}
+@media(max-width:950px){
+#price-kind{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:740px){
 header{padding:.65rem 0;font-size:.9rem}
 .hero{padding:1rem;border-radius:.9rem}.hero svg{opacity:.35;max-width:60%}.hero p{max-width:95%;font-size:1rem}.hero small{font-size:.76rem;color:white}.wordmark{font-size:.68rem}
 form,form:has(#split[hidden]),.editions{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
-form:has(#split[hidden]) label:first-child,.editions label:last-child{grid-column:1/-1}
-#price-kind{gap:.3rem;margin:.65rem 0}#price-kind a{font-size:.92rem;padding:.45rem .35rem;flex:1;white-space:nowrap}
+form:has(#split[hidden]) label:first-child,.editions:has(#versus:not([hidden])) label:last-child{grid-column:1/-1}
+#price-kind{gap:.3rem;margin:.65rem 0}#price-kind a{font-size:.92rem;padding:.45rem .35rem;text-align:center;line-height:1.1}
 .examples{gap:.35rem}.examples button{font-size:.8rem;padding:.35rem .65rem}.reading{align-items:flex-start;flex-wrap:wrap;gap:.25rem}
 #median{font-size:1rem}.topline{align-items:flex-start;gap:.45rem}.value{font-size:1.16rem}
+.years li{grid-template-columns:1fr auto;gap:.25rem .5rem}
+.years li>div:first-of-type{grid-column:1/-1}
+.years .cost{grid-area:1/2}
+.years .cost p{display:inline-block;font-size:.8rem;margin-left:.5rem}
 h3{font-size:1rem}article,.notes{padding:.85rem}.terms,#summary,#scope,#change{font-size:.86rem}
 }

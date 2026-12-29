@@ -20,6 +20,17 @@ TABLES = {
     'ice': ('ice', 'youth-ice-rates', '2026', 'place arena province youth_prime_per_hour_cad youth_nonprime_per_hour_cad adult_prime_per_hour_cad tax youth_prime_with_tax_cad who_gets_the_youth_rate source checked'),
     'ski': ('ski', 'canada-lift-ticket-prices', '2026-27', 'hill town province adult_day_lowest_posted_cad adult_day_highest_posted_cad sales_tax adult_day_highest_compared_cad price_page_says_2026_27 source checked'),
     'clay': ('clay', 'canada-pottery-memberships', '2026', 'studio town province type plan price_posted_cad period sales_tax per_month_compared_cad hours_a_month kiln_firing source checked'),
+    'history': ('ice', 'canada-ice-price-history', 'multi-year', 'place province rate fee_year starts_on price_per_hour_cad tax status note source checked'),
+    'rentals': ('ski', 'canada-ski-rental-prices', '2026-27', 'hill town province adult_set_day_posted_cad sales_tax adult_set_day_compared_cad child_set_day_posted_cad child_ages adult_part_day_posted_cad helmet helmet_extra_posted_cad older_price_page notes source checked'),
+    'snowshoes': ('ski', 'canada-snowshoe-lenders', '2026', 'lender town province type lends_snowshoes lends_cross_country_skis free loan_length conditions page_read source checked'),
+}
+OPTIONAL = {
+    'clay': {'hours_a_month', 'per_month_compared_cad'},
+    'ice': {'youth_nonprime_per_hour_cad'},
+    'history': {'starts_on', 'note'},
+    'rentals': {'child_set_day_posted_cad', 'child_ages', 'adult_part_day_posted_cad',
+                'helmet_extra_posted_cad', 'older_price_page', 'notes'},
+    'snowshoes': {'loan_length'},
 }
 TZ = ZoneInfo('America/Halifax')
 MAX_BYTES = 6000000
@@ -71,7 +82,14 @@ def sources(html=None):
         links.feed(html)
     out = {}
     for key, (host, prefix, seed, _) in TABLES.items():
-        start = f'https://{host}.meadowtrove.com/data/{prefix}-'
+        start = f'https://{host}.meadowtrove.com/data/{prefix}'
+        if seed == 'multi-year':
+            url = start + '.csv'
+            if html is not None and url not in links.links:
+                raise ValueError(f'{key}: missing multi-year CSV on the publisher index')
+            out[key] = url
+            continue
+        start += '-'
         if html is None:
             out[key] = start + seed + '.csv'
             continue
@@ -108,12 +126,13 @@ def parse(key, raw, season, today):
     if sorted(reader.fieldnames or []) != sorted(fields):
         raise ValueError(f'{key}: unexpected CSV fields')
     seen, result = set(), []
+    identity_fields = fields[:4] if key == 'history' else fields[:3]
     for row in reader:
         if None in row or None in row.values():
             raise ValueError(f'{key}: incomplete or shifted record')
         item = {k: row[k].strip() for k in fields}
         for k, v in item.items():
-            if not v and k in ('hours_a_month', 'youth_nonprime_per_hour_cad', 'per_month_compared_cad'):
+            if not v and k in OPTIONAL.get(key, ()):
                 continue
             if not v or v[0] in '=+-@' or len(v)>2500 or '\x00' in v:
                 raise ValueError(f'{key}: invalid {k} on line {reader.line_num}')
@@ -123,7 +142,7 @@ def parse(key, raw, season, today):
                 item[k] = float(v)
         url = urlsplit(item['source'])
         if (url.scheme not in ('https','http') or not url.hostname or url.username is not None
-                or item.get('sales_tax',item.get('tax')) not in ('extra','included','not stated')
+                or (key != 'snowshoes' and item.get('sales_tax',item.get('tax')) not in ('extra','included','not stated'))
                 or item['province'] not in 'AB BC MB NB NL NS NT NU ON PE QC SK YT'.split()
                 or not re.fullmatch(r'20\d{2}-\d{2}-\d{2}', item['checked'])
                 or date.fromisoformat(item['checked']) > today):
@@ -135,14 +154,28 @@ def parse(key, raw, season, today):
             item['seasonLabelled'] = item.pop(label) == 'yes'
         if key == 'clay' and (item['period']=='period not stated') != (item['per_month_compared_cad']==''):
             raise ValueError('inconsistent billing period')
-        identity = tuple(item[k].casefold() for k in fields[:3])
+        if key == 'history':
+            start = item['starts_on']
+            if (item['status'] not in ('posted', 'proposed')
+                    or item['rate'] not in ('adult_prime', 'youth_prime', 'adult_nonprime', 'youth_nonprime')
+                    or not re.fullmatch(r'20[0-9]{2}', item['fee_year'])
+                    or (start and date.fromisoformat(start).isoformat() != start)):
+                raise ValueError('invalid ice fee year, date, rate or status')
+        if key == 'rentals' and item['helmet'] not in ('included', 'extra', 'not stated'):
+            raise ValueError('invalid helmet inclusion')
+        if key == 'snowshoes' and (item['lends_snowshoes'] != 'yes'
+                or item['lends_cross_country_skis'] not in ('yes', 'no')
+                or item['free'] not in ('yes', 'by donation', 'not stated')
+                or item['page_read'] not in ('live page', 'saved copy')):
+            raise ValueError('invalid snowshoe lending conditions')
+        identity = tuple(item[k].casefold() for k in identity_fields)
         if identity in seen:
-            raise ValueError(f'{key}: repeated name, municipality and province')
+            raise ValueError(f'{key}: duplicate listing')
         seen.add(identity)
         result.append(item)
     if not result:
         raise ValueError(f'{key}: empty CSV')
-    return sorted(result, key=lambda r: tuple(r[f].casefold() for f in fields[:3]))
+    return sorted(result, key=lambda r: tuple(r[f].casefold() for f in identity_fields))
 
 def dump(data):
     return (json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',',':'))+'\n').encode()
@@ -155,9 +188,9 @@ def refresh(files, urls, clock, path=OUTPUT, expected=None):
     if previous.get('checkedAt','') > now:
         raise ValueError('Collection clock moved backwards')
     tables, pending = {}, {}
-    for key, (_, prefix, _, _) in TABLES.items():
+    for key, (_, prefix, seed, _) in TABLES.items():
         url = urls[key]
-        season = url.split(prefix+'-')[-1].removesuffix('.csv')
+        season = seed if seed == 'multi-year' else url.split(prefix+'-')[-1].removesuffix('.csv')
         raw = files[key]
         rows = parse(key, raw, season, clock.astimezone(timezone.utc).date())
         if expected is not None and len(rows) != expected[key]:
@@ -183,7 +216,7 @@ def refresh(files, urls, clock, path=OUTPUT, expected=None):
     result = dict(checkedAt=now, rows=sum(t['rows'] for t in tables.values()),
                   latest=max(t['latest'] for t in tables.values()), tables=tables,
                   history=sorted(set(m['date'] for t in tables.values() for m in t['history'])))
-    # All three responses must validate before publishing a new index.
+    # All responses must validate before publishing a new index.
     for name, data in pending.items():
         target = path/name
         target.parent.mkdir(exist_ok=True, parents=True)
@@ -195,7 +228,7 @@ def refresh(files, urls, clock, path=OUTPUT, expected=None):
 
 if __name__=='__main__':
     argp = argparse.ArgumentParser(description=__doc__)
-    argp.add_argument('--seed', type=Path, help='Directory of the three original downloaded CSV files for first import')
+    argp.add_argument('--seed', type=Path, help='Directory of the original downloaded CSV files for first import')
     seed = argp.parse_args().seed
     if seed and (OUTPUT/'status.json').exists():
         raise SystemExit('Only use --seed for a new archive')

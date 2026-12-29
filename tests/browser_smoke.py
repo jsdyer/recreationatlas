@@ -129,11 +129,37 @@ def main():
                     page.fill('#search','imaginary-nonexistent-town')
                     assert 'No matches' in page.locator('#summary').inner_text()
                     page.click('button:text("Reset")')
-                    for kind in ('ski','clay','ice'):
+                    for kind in ('ski','clay','ice','history','rentals','snowshoes'):
                         page.click(f'[data-kind="{kind}"]')
                         page.wait_for_selector(f'#csv[href^="../data/prices/{kind}/"]')
                         page.wait_for_selector('#price-results article')
                         assert page.locator('#csv').get_attribute('href').startswith('../data/prices/'+kind+'/')
+                        if kind in ('history','rentals','snowshoes'):
+                            # Use the fixed first edition for repeatable examples after future refreshes.
+                            page.select_option('#edition','0')
+                            page.wait_for_selector(f'#csv[href^="../data/prices/{kind}/2026-12-29"]')
+                        if kind=='history':
+                            page.click('button:text("Oakville")')
+                            assert page.locator('.proposed').count()
+                            page.click('button:text("Kamloops")')
+                            assert '2030-01-01' in page.locator('.years').inner_text()
+                            assert 'Posted · future' in page.locator('.years').inner_text()
+                            assert page.locator('#baseline').is_hidden()
+                            page.click('button:text("Split 15 ways")')
+                            assert '÷ 15' in page.locator('.cost').first.inner_text()
+                            page.select_option('#rate','adult_nonprime')
+                            assert page.locator('.years').count()
+                        elif kind=='rentals':
+                            page.click('button:text("Shames")')
+                            page.select_option('#rate','child_set_day_posted_cad')
+                            assert '$0.00' in page.locator('.value').first.inner_text()
+                            assert '12 and under' in page.locator('#price-results').inner_text()
+                        elif kind=='snowshoes':
+                            page.click('button:text("Halifax")')
+                            page.select_option('#rate','free')
+                            assert 'Free' in page.locator('#price-results').inner_text()
+                            assert page.locator('#order').is_hidden()
+                            assert not page.locator('.value').count()
                         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()

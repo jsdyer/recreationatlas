@@ -1,7 +1,7 @@
 {
   "id": "recreationatlas",
   "title": "Recreation Atlas",
-  "description": "Map Canadian facilities, compare ice, ski and pottery prices, check Toronto drop-in times or explore US campgrounds.",
+  "description": "Map Canadian facilities, compare ice, ski and pottery fees, find snowshoe loans, Toronto drop-ins or US campgrounds.",
   "category": "places",
   "tags": [
     "sports",
@@ -14,6 +14,9 @@
     "Recreation.gov",
     "ice rental",
     "lift tickets",
+    "ski rentals",
+    "snowshoe loans",
+    "ice fee history",
     "pottery"
   ],
   "icon": "map",
@@ -23,6 +26,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada facilities, Toronto swim and skate times, Recreation.gov listings and Meadow Trove prices from Canadian operators."
+    "detail": "Statistics Canada facilities, Toronto swim and skate times, Recreation.gov listings and Meadow Trove prices and loan terms from Canadian operators."
   }
 }
