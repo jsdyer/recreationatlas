@@ -6,7 +6,7 @@ export const activities = {
   },
   ski: {
     measures: [['Lowest posted', 'adult_day_lowest_posted_cad'], ['Highest posted', 'adult_day_highest_posted_cad']],
-    heading: 'An adult ski day', unit: 'day', examples: ['Wentworth','Banff','Nakiska'],
+    heading: 'An adult ski day', unit: 'day', examples: ['Wentworth','Banff','Nakiska','RED Mountain','Whistler'],
     note: 'Regular adult full-day tickets. Weekday, weekend and online prices can differ. Some prices have no current season label.',
   },
   history: {
@@ -21,7 +21,7 @@ export const activities = {
   },
   snowshoes: {
     measures: [['All lenders','all'], ['Listed as free','free'], ['By donation','donation'], ['Fee not stated','unknown'], ['Also lend skis','skis']],
-    heading: 'Borrow snowshoes', examples: ['Halifax','Ottawa','Cape Breton'],
+    heading: 'Borrow snowshoes', examples: ['Halifax','Ottawa','Niagara Falls','Cape Breton'],
     note: 'Free loans may require a deposit, library card or ID. Check availability and location with the lender before you travel.',
   },
   clay: {
@@ -94,6 +94,7 @@ export function compare(rows, old, {kind, field, players=1, query='', province='
     else if(kind==='ski' && field==='adult_day_highest_posted_cad' &&
       nakiskaHoliday(r,season)!==nakiskaHoliday(prior,priorSeason)) reason='Holiday pricing differs'
     else if(terms(prior)!==terms(r)) reason='Terms or labels changed'
+    else if(r.checked && r.checked===prior.checked && price!==before) reason='Different figures for the same check date'
     const delta=reason ? null : (r[field]-prior[field])/(kind==='ice'?players:1)
     found.push({r,name,place,price,prior,before,delta,reason})
   }

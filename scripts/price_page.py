@@ -1,6 +1,8 @@
 """Build offline source metadata and a real example for no-script readers."""
 from html import escape
 from pathlib import Path
+import csv
+import io
 import json
 from search_metadata import add_search_metadata
 from prices import dump, parse
@@ -10,6 +12,49 @@ from datetime import datetime
 NAMES = {'ice':'Hourly ice rentals', 'history':'Ice rates by fee year',
          'ski':'Adult ski lift tickets', 'rentals':'Ski set rentals',
          'snowshoes':'Snowshoe lenders', 'clay':'Pottery memberships'}
+
+
+def publish_ski_history(directory: Path, status):
+    """Apply Meadow Trove's 29 Dec 2026 correction to the staging copy only."""
+    table = status['tables']['ski']
+    for meta in table['history']:
+        if meta['season'] != '2026-27' or meta['date'] > '2026-12-29':
+            continue
+        csv_path, json_path = directory / meta['csv'], directory / meta['file']
+        raw = csv_path.read_bytes()
+        reader = csv.DictReader(io.StringIO(raw.decode('utf-8-sig'), newline=''))
+        # Two early 29 Dec editions still had the old, hidden rate table.
+        # Match the bad observation, never the ticket price or capture day alone.
+        kept = [r for r in reader if not (
+            r['hill'] == 'RED Mountain Resort' and r['town'] == 'Rossland' and
+            r['province'] == 'BC' and r['checked'] == '2026-12-25' and
+            r['adult_day_lowest_posted_cad'] == '159' and r['adult_day_highest_posted_cad'] == '209'
+        )]
+        if len(kept) == meta['rows']:
+            continue
+        if (len(kept) != meta['rows'] - 1 or hashlib.sha256(raw).hexdigest() != meta['sha256']
+                or table['file'] == meta['file']):
+            raise ValueError('Unexpected source for RED Mountain correction')
+        stream = io.StringIO(newline='')
+        writer = csv.DictWriter(stream, fieldnames=reader.fieldnames)
+        writer.writeheader()
+        writer.writerows(kept)
+        edited = stream.getvalue().encode('utf-8-sig')
+        rows = parse('ski', edited, meta['season'], datetime.fromisoformat(meta['capturedAt']).date())
+        payload = dump(rows)
+        digest = hashlib.sha256(meta['season'].encode() + payload).hexdigest()
+        # Give returning readers fresh content URLs. Keep bookmarked downloads safe too.
+        stem = f"ski/{meta['date']}-{digest[:12]}"
+        meta.update(file=stem+'.json', csv=stem+'.csv', rows=len(rows), digest=digest,
+                    first=min(r['checked'] for r in rows), latest=max(r['checked'] for r in rows),
+                    sha256=hashlib.sha256(edited).hexdigest(), originalSha256=meta['sha256'],
+                    correction='This edition omits RED Mountain. Meadow Trove corrected an outdated price table on 29 Dec 2026.')
+        for path in (csv_path, directory / meta['csv']):
+            path.write_bytes(edited)
+        for path in (json_path, directory / meta['file']):
+            path.write_bytes(payload)
+    (directory / 'status.json').write_bytes(dump(status))
+
 
 def version_prices(folder: Path, page: str):
     """Keep the tab list, controller, comparison code and archive index in sync."""
@@ -32,6 +77,7 @@ def publish_prices(stage: Path, tool):
     if not directory.exists():
         return
     status = json.loads((directory/'status.json').read_text())
+    publish_ski_history(directory, status)
     path = stage/'prices/index.html'
     page = version_prices(path.parent, path.read_text())
     base = 'https://coolcode.ca' + tool['url']

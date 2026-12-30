@@ -148,6 +148,16 @@ function render(reset=true){
     if(kind==='ski' && nakiskaHoliday(r,edition.season)){
       card.append(node('p','The $169 high covers 25 Dec 2026 to 3 Jan 2027. Meadow Trove first recorded this holiday price on 28 Dec.','diff'))
     }
+    if(kind==='ski' && r.province==='BC' && edition.season==='2026-27' && r.checked==='2026-12-29'){
+      if(r.hill==='RED Mountain Resort'){
+        card.append(node('p','Meadow Trove checked the ticket store by ski date on 29 Dec 2026. This correction starts the price history.','diff'))
+      }
+      if(r.hill==='Whistler Blackcomb' && r.adult_day_highest_posted_cad===367){
+        const note=node('p','First listed on 29 Dec 2026. For 12–21 Feb 2027, Meadow Trove found $367 on the day or $265 four weeks ahead, before GST. ','diff')
+        note.append(link('Prices by booking date ↗','https://ski.meadowtrove.com/cheapest-ways-to-ski/#whistler'))
+        card.append(note)
+      }
+    }
     if(r.older_price_page)card.append(node('p','Older rates · '+r.older_price_page,'diff'))
     card.append(node('p',terms(r),'terms'),source(r,'Operator rates'))
     panel.append(card)
@@ -186,6 +196,8 @@ async function load(){
     options('province',[['All regions',''],...regions.map(v=>[v,v])])
     if(regions.includes(selected))$('province').value=selected
     $('scope').textContent=activity.note+(isTimeline()||isDirectory()?'':' Bars scale to the highest rate in the filtered results.')
+    if(edition.correction) $('scope').append(' '+edition.correction)
+    else if(base?.correction) $('scope').append(' Earlier CSV · '+base.correction)
     $('dates').textContent='Edition saved '+edition.date+' · '+edition.rows+' rows · Operators checked '+edition.first+' to '+edition.latest+' · Archive last checked '+status.checkedAt.replace('T',' ').replace('Z',' UTC')+'.'
     $('csv').href=dataRoot+edition.csv
     $('csv').hidden=false

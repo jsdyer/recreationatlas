@@ -20,6 +20,13 @@ test('match across reorder, detect changes, distinguish absence and terms',()=>{
     assert.equal(compare([first],[prior],cfg).found[0].delta,null)
   }
 })
+test('a revised price on the same check date has no numeric change',()=>{
+  const a={...first,checked:'2026-12-22'}, b={...a,[field]:150}
+  const revised=compare([b],[a],cfg).found[0]
+  assert.equal(revised.delta,null)
+  assert.match(revised.reason,/same check date/)
+  assert.equal(compare([{...b,checked:'2027-01-01'}],[a],cfg).found[0].delta,2)
+})
 test('absent monthly equivalent stays visible without becoming zero',()=>{
   const row={town:'Kelowna',studio:'Studio',province:'BC',per_month_compared_cad:''}
   const d=compare([row],null,{kind:'clay',field:'per_month_compared_cad'})

@@ -1,17 +1,49 @@
+import hashlib
 import json
+import shutil
 from datetime import datetime, timedelta
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from prices import refresh, sources, OUTPUT, published_counts, TABLES
-from price_page import version_prices
+from prices import refresh, sources, OUTPUT, published_counts, TABLES, parse, dump
+from price_page import version_prices, publish_ski_history
 
 
 class PricePageTests(unittest.TestCase):
+    def test_red_correction_in_staging_and_bookmarked_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / 'prices'
+            shutil.copytree(OUTPUT, archive)
+            raw = json.loads((OUTPUT/'status.json').read_text())
+            publish_ski_history(archive, json.loads((archive/'status.json').read_text()))
+            result = json.loads((archive/'status.json').read_text())
+            prior = raw['tables']['ski']['history']
+            published = result['tables']['ski']['history']
+            self.assertEqual(prior[5:], published[5:])
+            for original, edited in zip(prior[:5], published[:5]):
+                self.assertIn('RED Mountain', edited['correction'])
+                self.assertEqual(edited['originalSha256'], original['sha256'])
+                self.assertEqual(edited['rows'], original['rows'] - 1)
+                csv = (archive / edited['csv']).read_bytes()
+                payload = (archive / edited['file']).read_bytes()
+                self.assertEqual(csv, (archive / original['csv']).read_bytes())
+                self.assertEqual(payload, (archive / original['file']).read_bytes())
+                self.assertEqual(hashlib.sha256(csv).hexdigest(), edited['sha256'])
+                self.assertEqual(hashlib.sha256(edited['season'].encode()+payload).hexdigest(), edited['digest'])
+                self.assertNotIn(b'RED Mountain', csv)
+                rows = json.loads((OUTPUT / original['file']).read_bytes())
+                self.assertEqual(json.loads(payload), [r for r in rows if r['hill'] != 'RED Mountain Resort'])
+                self.assertEqual(payload, dump(parse('ski', csv, edited['season'], datetime.fromisoformat(edited['capturedAt']).date())))
+            hills = json.loads((archive / published[5]['file']).read_text())
+            self.assertEqual(len(hills), 82)
+            self.assertEqual({r['hill']:(r['adult_day_lowest_posted_cad'],r['adult_day_highest_posted_cad'])
+                              for r in hills if r['hill'] in ('RED Mountain Resort','Whistler Blackcomb')},
+                             {'RED Mountain Resort':(109.1,198),'Whistler Blackcomb':(218,367)})
+
     def test_new_table_or_model_invalidates_cached_controller(self):
-        import shutil
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / 'prices'
             shutil.copytree(OUTPUT.parents[1] / 'prices', folder)
@@ -103,6 +135,31 @@ class PriceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'duplicate'):
             refresh(dict(self.files, history=repeated), sources(), self.clock, self.folder)
         self.assertEqual((self.folder/'status.json').read_bytes(),before)
+
+    @patch('prices.get')
+    def test_expanded_ice_history_needs_matching_detail_counts_and_all_old_keys(self, get):
+        data = self.files['history']
+        header, first, *rest = data.splitlines()
+        new = b'New Location,' + first.split(b',', 1)[1]
+        counts = {key: t['rows'] for key, t in self.first['tables'].items()}
+        prior = json.loads((self.folder / self.first['tables']['history']['file']).read_text())
+        towns = len({(r['place'],r['province']) for r in prior})
+        def verify(rows, places, records):
+            get.return_value = (f'<a href="/data/canada-ice-price-history.csv">CSV</a>: {rows} prices from {places} towns').encode()
+            return refresh({**self.files, 'history': b'\n'.join(records)}, sources(), self.clock,
+                           self.folder, expected=counts)
+        expanded = [header, first, *rest, new]
+        with self.assertRaisesRegex(ValueError, 'town count'):
+            verify(len(prior)+1, towns, expanded)
+        with self.assertRaisesRegex(ValueError, 'row or town'):
+            verify(len(prior)+2, towns+1, expanded)
+        with self.assertRaisesRegex(ValueError, 'missing earlier'):
+            verify(len(prior)+1, towns+2, [header, *rest, new, b'Other '+new])
+        with self.assertRaisesRegex(ValueError, 'publisher index'):
+            verify(len(prior)-1, towns, [header, *rest])
+        self.assertEqual(json.loads((self.folder/'status.json').read_text()), self.first)
+        result = verify(len(prior)+1, towns+1, [header, *reversed(expanded[1:])])
+        self.assertEqual(result['tables']['history']['rows'], len(prior)+1)
 
     def test_ice_archive_and_fee_years_have_distinct_meanings(self):
         history=self.first['tables']['history']

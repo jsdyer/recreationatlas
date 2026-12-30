@@ -142,7 +142,26 @@ def main():
                             # Use the fixed first edition for repeatable examples after future refreshes.
                             page.select_option('#edition','0')
                             page.wait_for_selector(f'#csv[href^="../data/prices/{kind}/2026-12-29"]')
-                        if kind=='history':
+                        if kind=='ski':
+                            page.select_option('#edition','5')
+                            page.wait_for_selector('#csv[href*="94824e8f5600"]')
+                            page.select_option('#baseline','0')
+                            page.wait_for_selector('#previous[href*="2026-12-27"]')
+                            page.click('button:text("RED Mountain")')
+                            info = page.locator('#price-results').inner_text()
+                            assert '$109.10 to $198.00' in info and 'correction' in info
+                            assert 'No earlier match' in info and 'lower in this edition' not in info
+                            assert 'omits RED Mountain' in page.locator('#scope').inner_text()
+                            page.click('button:text("Whistler")')
+                            info = page.locator('#price-results').inner_text()
+                            assert '$218.00 to $367.00' in info and 'No earlier match' in info
+                            assert page.locator('#price-results a[href$="#whistler"]').count()==1
+                            page.click('button:text("RED Mountain")')
+                            page.select_option('#edition','0')
+                            page.wait_for_selector('#csv[href*="2026-12-27"]')
+                            assert 'No matches' in page.locator('#summary').inner_text()
+                            assert 'omits RED Mountain' in page.locator('#scope').inner_text()
+                        elif kind=='history':
                             page.click('button:text("Oakville")')
                             assert page.locator('.proposed').count()
                             page.click('button:text("Kamloops")')
@@ -164,6 +183,14 @@ def main():
                             assert 'Free' in page.locator('#price-results').inner_text()
                             assert page.locator('#order').is_hidden()
                             assert not page.locator('.value').count()
+                            page.select_option('#edition','2')
+                            page.wait_for_selector('#csv[href*="626acda1c1e6"]')
+                            page.select_option('#rate','skis')
+                            page.click('button:text("Ottawa")')
+                            assert 'Ottawa Outdoor Gear Library' in page.locator('#price-results').inner_text()
+                            page.select_option('#rate','all')
+                            page.click('button:text("Niagara Falls")')
+                            assert 'Niagara Falls Public Library' in page.locator('#price-results').inner_text()
                         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()

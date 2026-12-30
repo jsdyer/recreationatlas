@@ -16,6 +16,7 @@ from time import sleep
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'web/data/prices'
 INDEX = 'https://meadowtrove.com/open-data'
+ICE_HISTORY = 'https://ice.meadowtrove.com/ice-rate-changes-2027/'
 TABLES = {
     'ice': ('ice', 'youth-ice-rates', '2026', 'place arena province youth_prime_per_hour_cad youth_nonprime_per_hour_cad adult_prime_per_hour_cad tax youth_prime_with_tax_cad who_gets_the_youth_rate source checked'),
     'ski': ('ski', 'canada-lift-ticket-prices', '2026-27', 'hill town province adult_day_lowest_posted_cad adult_day_highest_posted_cad sales_tax adult_day_highest_compared_cad price_page_says_2026_27 source checked'),
@@ -180,6 +181,21 @@ def parse(key, raw, season, today):
 def dump(data):
     return (json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',',':'))+'\n').encode()
 
+def verify_ice_expansion(rows, old, path):
+    """The main directory can lag the totals attached to the ice history download."""
+    def keys(records):
+        return {(r['place'], r['province'], r['rate'], r['fee_year']) for r in records}
+    if not old or not keys(json.loads((path / old['file']).read_text())) <= keys(rows):
+        raise ValueError('history: expanded file is missing earlier rates')
+    page = get(ICE_HISTORY).decode('utf-8')
+    counts = re.findall(r'<a href="/data/canada-ice-price-history\.csv">[^<]+</a>:\s*'
+                        r'([\d,]+) prices from ([\d,]+) towns\b', page)
+    towns = {(r['place'], r['province']) for r in rows}
+    if len(counts) != 1 or tuple(int(n.replace(',', '')) for n in counts[0]) != (len(rows), len(towns)):
+        raise ValueError('history: row or town count disagrees with the ice history page')
+    print(f'Verified {len(rows)} rates in {len(towns)} towns against {ICE_HISTORY}')
+
+
 def refresh(files, urls, clock, path=OUTPUT, expected=None):
     day = clock.astimezone(TZ).date()
     now = clock.astimezone(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
@@ -193,10 +209,13 @@ def refresh(files, urls, clock, path=OUTPUT, expected=None):
         season = seed if seed == 'multi-year' else url.split(prefix+'-')[-1].removesuffix('.csv')
         raw = files[key]
         rows = parse(key, raw, season, clock.astimezone(timezone.utc).date())
-        if expected is not None and len(rows) != expected[key]:
-            raise ValueError(f'{key}: row count disagrees with the publisher index')
-        latest = max(row['checked'] for row in rows)
         old = previous.get('tables',{}).get(key, {})
+        if expected is not None and len(rows) != expected[key]:
+            if key == 'history' and len(rows) > expected[key]:
+                verify_ice_expansion(rows, old, path)
+            else:
+                raise ValueError(f'{key}: row count disagrees with the publisher index')
+        latest = max(row['checked'] for row in rows)
         if old and (len(rows)<old['rows'] * .85 or season<old['season'] or latest<old['latest']):
             raise ValueError(f'{key}: coverage loss or stale source, keeping prior edition')
         payload = dump(rows)
