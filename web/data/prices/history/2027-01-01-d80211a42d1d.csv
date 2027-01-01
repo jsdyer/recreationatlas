@@ -1,0 +1,376 @@
+place,province,rate,fee_year,starts_on,price_per_hour_cad,tax,status,note,source,checked
+Aurora,ON,adult_prime,2026,,253.60,included,posted,,http://www.aurora.ca/recreation-arts-and-culture/facility-bookings-rentals/facility-pricing,2027-01-01
+Aurora,ON,adult_nonprime,2026,,155.21,included,posted,,http://www.aurora.ca/recreation-arts-and-culture/facility-bookings-rentals/facility-pricing,2027-01-01
+Aurora,ON,adult_prime,2027,2027-02-01,265.00,included,proposed,,https://aurora.ca/media/aqbm4dtx/schedule-d-community-services.pdf,2027-01-01
+Aurora,ON,adult_nonprime,2027,2027-02-01,165.00,included,proposed,,https://aurora.ca/media/aqbm4dtx/schedule-d-community-services.pdf,2027-01-01
+Bay Roberts,NL,adult_prime,2026,,204.35,extra,posted,,https://bayroberts.com/wp-content/uploads/2026/01/Recreation-2026-Rates-Fees-v2.pdf,2026-12-25
+Bay Roberts,NL,adult_nonprime,2026,,147.83,extra,posted,,https://bayroberts.com/wp-content/uploads/2026/01/Recreation-2026-Rates-Fees-v2.pdf,2026-12-25
+Bay Roberts,NL,youth_prime,2026,,178.26,extra,posted,,https://bayroberts.com/wp-content/uploads/2026/01/Recreation-2026-Rates-Fees-v2.pdf,2026-12-25
+Bay Roberts,NL,youth_nonprime,2026,,147.83,extra,posted,,https://bayroberts.com/wp-content/uploads/2026/01/Recreation-2026-Rates-Fees-v2.pdf,2026-12-25
+Bay Roberts,NL,adult_prime,2027,,217.39,extra,posted,,https://bayroberts.com/wp-content/uploads/2026/12/Bay-Arena-Rates-and-Fees-2027.pdf,2026-12-28
+Bay Roberts,NL,adult_nonprime,2027,,156.52,extra,posted,,https://bayroberts.com/wp-content/uploads/2026/12/Bay-Arena-Rates-and-Fees-2027.pdf,2026-12-28
+Bay Roberts,NL,youth_prime,2027,,186.96,extra,posted,,https://bayroberts.com/wp-content/uploads/2026/12/Bay-Arena-Rates-and-Fees-2027.pdf,2026-12-28
+Bay Roberts,NL,youth_nonprime,2027,,156.52,extra,posted,,https://bayroberts.com/wp-content/uploads/2026/12/Bay-Arena-Rates-and-Fees-2027.pdf,2026-12-28
+Belleville,ON,adult_prime,2026,,216.75,extra,posted,,https://belleville.ca/learn-and-play/facilities-and-rentals/arenas,2026-12-25
+Belleville,ON,adult_nonprime,2026,,139.75,extra,posted,,https://belleville.ca/learn-and-play/facilities-and-rentals/arenas,2026-12-25
+Belleville,ON,youth_prime,2026,,181.50,extra,posted,,https://belleville.ca/learn-and-play/facilities-and-rentals/arenas,2026-12-25
+Belleville,ON,youth_nonprime,2026,,110.25,extra,posted,,https://belleville.ca/learn-and-play/facilities-and-rentals/arenas,2026-12-25
+Belleville,ON,adult_prime,2027,2027-04-01,221.25,extra,posted,,https://www.belleville.ca/media/iw0opgqz/bl-2026-146-fees-and-charges-2027.pdf,2026-12-28
+Belleville,ON,adult_nonprime,2027,2027-04-01,142.75,extra,posted,,https://www.belleville.ca/media/iw0opgqz/bl-2026-146-fees-and-charges-2027.pdf,2026-12-28
+Belleville,ON,youth_prime,2027,2027-04-01,185.25,extra,posted,,https://www.belleville.ca/media/iw0opgqz/bl-2026-146-fees-and-charges-2027.pdf,2026-12-28
+Belleville,ON,youth_nonprime,2027,2027-04-01,112.50,extra,posted,,https://www.belleville.ca/media/iw0opgqz/bl-2026-146-fees-and-charges-2027.pdf,2026-12-28
+Belleville,ON,adult_prime,2028,,225.50,extra,posted,The by-law gives no 2028 start date.,https://www.belleville.ca/media/iw0opgqz/bl-2026-146-fees-and-charges-2027.pdf,2026-12-28
+Belleville,ON,adult_nonprime,2028,,145.50,extra,posted,The by-law gives no 2028 start date.,https://www.belleville.ca/media/iw0opgqz/bl-2026-146-fees-and-charges-2027.pdf,2026-12-28
+Belleville,ON,youth_prime,2028,,189.00,extra,posted,The by-law gives no 2028 start date.,https://www.belleville.ca/media/iw0opgqz/bl-2026-146-fees-and-charges-2027.pdf,2026-12-28
+Belleville,ON,youth_nonprime,2028,,114.75,extra,posted,The by-law gives no 2028 start date.,https://www.belleville.ca/media/iw0opgqz/bl-2026-146-fees-and-charges-2027.pdf,2026-12-28
+Bonnyville,AB,adult_prime,2026,,187.00,extra,posted,,https://centennialcentre.ca/experience/cenovus-energy-arena,2027-01-01
+Bonnyville,AB,adult_nonprime,2026,,137.50,extra,posted,,https://centennialcentre.ca/experience/cenovus-energy-arena,2027-01-01
+Bonnyville,AB,youth_prime,2026,,154.00,extra,posted,,https://centennialcentre.ca/experience/cenovus-energy-arena,2027-01-01
+Bonnyville,AB,youth_nonprime,2026,,110.00,extra,posted,,https://centennialcentre.ca/experience/cenovus-energy-arena,2027-01-01
+Bonnyville,AB,adult_prime,2027,2027-08-01,196.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,adult_nonprime,2027,2027-08-01,144.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,youth_prime,2027,2027-08-01,162.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,youth_nonprime,2027,2027-08-01,115.50,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,adult_prime,2028,2028-08-01,200.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,adult_nonprime,2028,2028-08-01,148.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,youth_prime,2028,2028-08-01,166.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,youth_nonprime,2028,2028-08-01,118.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,adult_prime,2029,2029-08-01,205.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,adult_nonprime,2029,2029-08-01,152.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,youth_prime,2029,2029-08-01,170.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,youth_nonprime,2029,2029-08-01,121.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,adult_prime,2030,2030-08-01,205.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,adult_nonprime,2030,2030-08-01,152.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,youth_prime,2030,2030-08-01,170.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bonnyville,AB,youth_nonprime,2030,2030-08-01,121.00,extra,posted,,https://centennialcentre.ca/news/notice-five-year-plan-ice-and-facility-rental-rates,2027-01-01
+Bracebridge,ON,adult_prime,2025,,211.15,extra,posted,2025-26 season.,https://bracebridge.civicweb.net/document/24195/,2026-12-28
+Bracebridge,ON,adult_nonprime,2025,,185.40,extra,posted,2025-26 season.,https://bracebridge.civicweb.net/document/24195/,2026-12-28
+Bracebridge,ON,adult_prime,2026,,215.37,extra,posted,,https://bracebridge.civicweb.net/document/24195/,2026-12-28
+Bracebridge,ON,adult_nonprime,2026,,189.11,extra,posted,,https://bracebridge.civicweb.net/document/24195/,2026-12-28
+Brant County,ON,adult_prime,2026,2026-04-01,230.00,extra,posted,,https://brant.ca/recreation-and-parks/arenas-community-centres-and-halls/ice-and-floor-rentals,2027-01-01
+Brant County,ON,adult_nonprime,2026,2026-04-01,145.25,extra,posted,,https://brant.ca/recreation-and-parks/arenas-community-centres-and-halls/ice-and-floor-rentals,2027-01-01
+Brant County,ON,youth_prime,2026,2026-04-01,166.50,extra,posted,,https://brant.ca/recreation-and-parks/arenas-community-centres-and-halls/ice-and-floor-rentals,2027-01-01
+Brant County,ON,adult_prime,2027,2027-04-01,242.00,extra,posted,,https://media-003-ca.cdn.govstack.com/brant-ca/media/jqpp1gi0/proposed-2027-fees-and-charges.pdf,2027-01-01
+Brant County,ON,adult_nonprime,2027,2027-04-01,154.50,extra,posted,,https://media-003-ca.cdn.govstack.com/brant-ca/media/jqpp1gi0/proposed-2027-fees-and-charges.pdf,2027-01-01
+Brant County,ON,youth_prime,2027,2027-04-01,176.50,extra,posted,,https://media-003-ca.cdn.govstack.com/brant-ca/media/jqpp1gi0/proposed-2027-fees-and-charges.pdf,2027-01-01
+Brantford,ON,adult_prime,2024,2024-04-01,305.56,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,adult_nonprime,2024,2024-04-01,198.56,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,youth_prime,2024,2024-04-01,201.32,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,youth_nonprime,2024,2024-04-01,130.73,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,adult_prime,2025,2025-04-01,311.68,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,adult_nonprime,2025,2025-04-01,202.53,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,youth_prime,2025,2025-04-01,205.34,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,youth_nonprime,2025,2025-04-01,133.34,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,adult_prime,2026,2026-04-01,317.90,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.waynegretzkysportscentre.ca/rentals/ice-rentals,2026-12-29
+Brantford,ON,adult_nonprime,2026,2026-04-01,206.59,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.waynegretzkysportscentre.ca/rentals/ice-rentals,2026-12-29
+Brantford,ON,youth_prime,2026,2026-04-01,209.45,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.waynegretzkysportscentre.ca/rentals/ice-rentals,2026-12-29
+Brantford,ON,youth_nonprime,2026,2026-04-01,136.01,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.waynegretzkysportscentre.ca/rentals/ice-rentals,2026-12-29
+Brantford,ON,adult_prime,2027,2027-04-01,324.26,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,adult_nonprime,2027,2027-04-01,210.71,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,youth_prime,2027,2027-04-01,213.64,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Brantford,ON,youth_nonprime,2027,2027-04-01,138.73,included,posted,The city lists prices before tax. This one includes 13% HST.,https://www.brantford.ca/media/i2cjaokh/schedule-1-2024-2027-fees-and-charges-may-26-2026-final.pdf,2026-12-29
+Burlington,ON,adult_prime,2025,,267.40,extra,posted,The list mentions a 5% surcharge without saying if it's included. Applied until 7 September 2026.,https://www.burlington.ca/media/nw5emsrq/2026-rates-and-fees.pdf,2026-12-28
+Burlington,ON,adult_nonprime,2025,,225.80,extra,posted,The list mentions a 5% surcharge without saying if it's included. Applied until 7 September 2026.,https://www.burlington.ca/media/nw5emsrq/2026-rates-and-fees.pdf,2026-12-28
+Burlington,ON,youth_prime,2025,,184.70,extra,posted,The list mentions a 5% surcharge without saying if it's included. Applied until 7 September 2026.,https://www.burlington.ca/media/nw5emsrq/2026-rates-and-fees.pdf,2026-12-28
+Burlington,ON,youth_nonprime,2025,,159.50,extra,posted,The list mentions a 5% surcharge without saying if it's included. Applied until 7 September 2026.,https://www.burlington.ca/media/nw5emsrq/2026-rates-and-fees.pdf,2026-12-28
+Burlington,ON,adult_prime,2026,2026-09-08,275.40,extra,posted,The list mentions a 5% surcharge without saying if it's included.,https://www.burlington.ca/media/nw5emsrq/2026-rates-and-fees.pdf,2026-12-28
+Burlington,ON,adult_nonprime,2026,2026-09-08,232.60,extra,posted,The list mentions a 5% surcharge without saying if it's included.,https://www.burlington.ca/media/nw5emsrq/2026-rates-and-fees.pdf,2026-12-28
+Burlington,ON,youth_prime,2026,2026-09-08,190.20,extra,posted,The list mentions a 5% surcharge without saying if it's included.,https://www.burlington.ca/media/nw5emsrq/2026-rates-and-fees.pdf,2026-12-28
+Burlington,ON,youth_nonprime,2026,2026-09-08,164.30,extra,posted,The list mentions a 5% surcharge without saying if it's included.,https://www.burlington.ca/media/nw5emsrq/2026-rates-and-fees.pdf,2026-12-28
+Claresholm,AB,adult_prime,2025,2025-09-01,130.69,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,adult_nonprime,2025,2025-09-01,130.69,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,youth_prime,2025,2025-09-01,85.80,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,youth_nonprime,2025,2025-09-01,51.76,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,adult_prime,2026,2026-09-01,133.95,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,adult_nonprime,2026,2026-09-01,133.95,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,youth_prime,2026,2026-09-01,88.37,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,youth_nonprime,2026,2026-09-01,53.06,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,adult_prime,2027,2027-09-01,137.30,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,adult_nonprime,2027,2027-09-01,137.30,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,youth_prime,2027,2027-09-01,91.03,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,youth_nonprime,2027,2027-09-01,54.38,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,adult_prime,2028,2028-09-01,140.74,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,adult_nonprime,2028,2028-09-01,140.74,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,youth_prime,2028,2028-09-01,93.76,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Claresholm,AB,youth_nonprime,2028,2028-09-01,55.74,extra,posted,,https://claresholm.ca/public/download/files/267115,2026-12-28
+Edmonton,AB,adult_prime,2026,,342.00,included,posted,,https://www.edmonton.ca/activities_parks_recreation/arenas-ice-bookings,2026-12-25
+Edmonton,AB,adult_nonprime,2026,,203.00,included,posted,,https://www.edmonton.ca/activities_parks_recreation/arenas-ice-bookings,2026-12-25
+Edmonton,AB,adult_prime,2027,2027-01-01,349.00,included,posted,,https://www.edmonton.ca/activities_parks_recreation/arenas-ice-bookings,2027-01-01
+Edmonton,AB,adult_nonprime,2027,2027-01-01,208.00,included,posted,,https://www.edmonton.ca/activities_parks_recreation/arenas-ice-bookings,2027-01-01
+Fergus and Elora,ON,adult_prime,2025,,257.50,included,posted,The 2026 by-law calls it the previous year's price.,https://centrewellington.ca/media/pofple10/2025-87-update-schedules.pdf,2026-12-28
+Fergus and Elora,ON,adult_nonprime,2025,,144.20,included,posted,The 2026 by-law calls it the previous year's price.,https://centrewellington.ca/media/pofple10/2025-87-update-schedules.pdf,2026-12-28
+Fergus and Elora,ON,youth_prime,2025,,180.25,included,posted,The 2026 by-law calls it the previous year's price.,https://centrewellington.ca/media/pofple10/2025-87-update-schedules.pdf,2026-12-28
+Fergus and Elora,ON,youth_nonprime,2025,,102.15,included,posted,The 2026 by-law calls it the previous year's price.,https://centrewellington.ca/media/pofple10/2025-87-update-schedules.pdf,2026-12-28
+Fergus and Elora,ON,adult_prime,2026,,263.95,included,posted,,https://centrewellington.ca/media/pofple10/2025-87-update-schedules.pdf,2026-12-28
+Fergus and Elora,ON,adult_nonprime,2026,,147.80,included,posted,,https://centrewellington.ca/media/pofple10/2025-87-update-schedules.pdf,2026-12-28
+Fergus and Elora,ON,youth_prime,2026,,184.75,included,posted,,https://centrewellington.ca/media/pofple10/2025-87-update-schedules.pdf,2026-12-28
+Fergus and Elora,ON,youth_nonprime,2026,,104.70,included,posted,,https://centrewellington.ca/media/pofple10/2025-87-update-schedules.pdf,2026-12-28
+Fort Saskatchewan,AB,adult_prime,2026,,277.00,included,posted,We added 5% GST to the by-law's price.,https://www.fortsask.ca/culture-tourism/facility-event-rentals/sports-recreation-facilities/sherritt-cep-arena,2026-12-25
+Fort Saskatchewan,AB,adult_nonprime,2026,,169.00,included,posted,We added 5% GST to the by-law's price.,https://www.fortsask.ca/culture-tourism/facility-event-rentals/sports-recreation-facilities/sherritt-cep-arena,2026-12-25
+Fort Saskatchewan,AB,youth_prime,2026,,163.00,included,posted,We added 5% GST to the by-law's price.,https://www.fortsask.ca/culture-tourism/facility-event-rentals/sports-recreation-facilities/sherritt-cep-arena,2026-12-25
+Fort Saskatchewan,AB,youth_nonprime,2026,,96.00,included,posted,We added 5% GST to the by-law's price.,https://www.fortsask.ca/culture-tourism/facility-event-rentals/sports-recreation-facilities/sherritt-cep-arena,2026-12-25
+Fort Saskatchewan,AB,adult_prime,2027,2027-09-01,280.00,included,posted,We added 5% GST to the by-law's price.,https://www.fortsask.ca/media/xu1fit43/user-fees-and-charges-bylaw-c36-26.pdf,2026-12-28
+Fort Saskatchewan,AB,adult_nonprime,2027,2027-09-01,170.00,included,posted,We added 5% GST to the by-law's price.,https://www.fortsask.ca/media/xu1fit43/user-fees-and-charges-bylaw-c36-26.pdf,2026-12-28
+Fort Saskatchewan,AB,youth_prime,2027,2027-09-01,165.00,included,posted,We added 5% GST to the by-law's price.,https://www.fortsask.ca/media/xu1fit43/user-fees-and-charges-bylaw-c36-26.pdf,2026-12-28
+Fort Saskatchewan,AB,youth_nonprime,2027,2027-09-01,97.00,included,posted,We added 5% GST to the by-law's price.,https://www.fortsask.ca/media/xu1fit43/user-fees-and-charges-bylaw-c36-26.pdf,2026-12-28
+Gravenhurst,ON,adult_prime,2026,,206.00,not stated,posted,,https://gravenhurst.ca/media/5xdhbk0s/2026-user-fees-recreation.pdf,2026-12-25
+Gravenhurst,ON,adult_nonprime,2026,,100.00,not stated,posted,,https://gravenhurst.ca/media/5xdhbk0s/2026-user-fees-recreation.pdf,2026-12-25
+Gravenhurst,ON,youth_prime,2026,,145.00,not stated,posted,,https://gravenhurst.ca/media/5xdhbk0s/2026-user-fees-recreation.pdf,2026-12-25
+Gravenhurst,ON,youth_nonprime,2026,,74.00,not stated,posted,,https://gravenhurst.ca/media/5xdhbk0s/2026-user-fees-recreation.pdf,2026-12-25
+Gravenhurst,ON,adult_prime,2027,2027-01-01,227.00,not stated,posted,,https://gravenhurst.civicweb.net/document/131868,2026-12-25
+Gravenhurst,ON,adult_nonprime,2027,2027-01-01,103.00,not stated,posted,,https://gravenhurst.civicweb.net/document/131868,2026-12-25
+Gravenhurst,ON,youth_prime,2027,2027-01-01,150.00,not stated,posted,,https://gravenhurst.civicweb.net/document/131868,2026-12-25
+Gravenhurst,ON,youth_nonprime,2027,2027-01-01,76.00,not stated,posted,,https://gravenhurst.civicweb.net/document/131868,2026-12-25
+Greater Napanee,ON,adult_prime,2026,,237.30,included,posted,,https://www.greaternapanee.com/live/facilities/arena-best-bash-arena,2026-12-25
+Greater Napanee,ON,adult_nonprime,2026,,126.00,included,posted,,https://www.greaternapanee.com/live/facilities/arena-best-bash-arena,2026-12-25
+Greater Napanee,ON,youth_prime,2026,,175.35,included,posted,,https://www.greaternapanee.com/live/facilities/arena-best-bash-arena,2026-12-25
+Greater Napanee,ON,youth_nonprime,2026,,100.00,included,posted,,https://www.greaternapanee.com/live/facilities/arena-best-bash-arena,2026-12-25
+Greater Napanee,ON,adult_prime,2027,,244.00,included,proposed,,http://www.greaternapanee.com/media/ljdnir1h/2027-proposed-fees-and-charges-update.pdf,2026-12-28
+Greater Napanee,ON,adult_nonprime,2027,,130.00,included,proposed,,http://www.greaternapanee.com/media/ljdnir1h/2027-proposed-fees-and-charges-update.pdf,2026-12-28
+Greater Napanee,ON,youth_prime,2027,,180.00,included,proposed,,http://www.greaternapanee.com/media/ljdnir1h/2027-proposed-fees-and-charges-update.pdf,2026-12-28
+Greater Napanee,ON,youth_nonprime,2027,,105.00,included,proposed,,http://www.greaternapanee.com/media/ljdnir1h/2027-proposed-fees-and-charges-update.pdf,2026-12-28
+Grimsby,ON,adult_prime,2026,,288.15,included,posted,,https://grimsby.ca/media/wkxnx5ae/schedule-m.pdf,2026-12-25
+Grimsby,ON,adult_nonprime,2026,,158.20,included,posted,,https://grimsby.ca/media/wkxnx5ae/schedule-m.pdf,2026-12-25
+Grimsby,ON,youth_prime,2026,,197.75,included,posted,,https://grimsby.ca/media/wkxnx5ae/schedule-m.pdf,2026-12-25
+Grimsby,ON,youth_nonprime,2026,,113.00,included,posted,,https://grimsby.ca/media/wkxnx5ae/schedule-m.pdf,2026-12-25
+Grimsby,ON,adult_prime,2027,2027-09-01,293.80,included,posted,,http://www.grimsby.ca/media/e23nc5kw/schedule-m-community-services-facility-rentals.pdf,2026-12-28
+Grimsby,ON,adult_nonprime,2027,2027-09-01,161.31,included,posted,,http://www.grimsby.ca/media/e23nc5kw/schedule-m-community-services-facility-rentals.pdf,2026-12-28
+Grimsby,ON,youth_prime,2027,2027-09-01,201.71,included,posted,,http://www.grimsby.ca/media/e23nc5kw/schedule-m-community-services-facility-rentals.pdf,2026-12-28
+Grimsby,ON,youth_nonprime,2027,2027-09-01,115.26,included,posted,,http://www.grimsby.ca/media/e23nc5kw/schedule-m-community-services-facility-rentals.pdf,2026-12-28
+Guelph,ON,adult_prime,2025,2025-09-01,275.71,extra,posted,,https://guelph.ca/wp-content/uploads/User-Fees-Bylaw-By-law-Number-2025-21164-1.pdf,2026-12-28
+Guelph,ON,adult_nonprime,2025,2025-09-01,144.74,extra,posted,,https://guelph.ca/wp-content/uploads/User-Fees-Bylaw-By-law-Number-2025-21164-1.pdf,2026-12-28
+Guelph,ON,adult_prime,2026,2026-09-01,281.22,extra,posted,,https://guelph.ca/wp-content/uploads/User-Fees-Bylaw-By-law-Number-2025-21164-1.pdf,2026-12-28
+Guelph,ON,adult_nonprime,2026,2026-09-01,147.64,extra,posted,,https://guelph.ca/wp-content/uploads/User-Fees-Bylaw-By-law-Number-2025-21164-1.pdf,2026-12-28
+Guelph,ON,adult_prime,2027,2027-09-01,286.84,extra,posted,,https://guelph.ca/wp-content/uploads/User-Fees-Bylaw-By-law-Number-2025-21164-1.pdf,2026-12-28
+Guelph,ON,adult_nonprime,2027,2027-09-01,150.59,extra,posted,,https://guelph.ca/wp-content/uploads/User-Fees-Bylaw-By-law-Number-2025-21164-1.pdf,2026-12-28
+Halton Hills,ON,adult_prime,2026,2026-09-01,308.78,included,posted,,https://haltonhills.ca/getContentAsset/ee8932bf-a5a2-4b45-a040-ad223edeb914/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/BY-LAW-NO-2026-0089.pdf?language=en,2026-12-29
+Halton Hills,ON,adult_nonprime,2026,2026-09-01,173.72,included,posted,,https://haltonhills.ca/getContentAsset/ee8932bf-a5a2-4b45-a040-ad223edeb914/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/BY-LAW-NO-2026-0089.pdf?language=en,2026-12-29
+Halton Hills,ON,youth_prime,2026,2026-09-01,231.59,included,posted,,https://haltonhills.ca/getContentAsset/ee8932bf-a5a2-4b45-a040-ad223edeb914/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/BY-LAW-NO-2026-0089.pdf?language=en,2026-12-29
+Halton Hills,ON,adult_prime,2027,2027-09-01,318.05,included,posted,,https://haltonhills.ca/getContentAsset/ee8932bf-a5a2-4b45-a040-ad223edeb914/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/BY-LAW-NO-2026-0089.pdf?language=en,2026-12-29
+Halton Hills,ON,adult_nonprime,2027,2027-09-01,178.93,included,posted,,https://haltonhills.ca/getContentAsset/ee8932bf-a5a2-4b45-a040-ad223edeb914/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/BY-LAW-NO-2026-0089.pdf?language=en,2026-12-29
+Halton Hills,ON,youth_prime,2027,2027-09-01,238.54,included,posted,,https://haltonhills.ca/getContentAsset/ee8932bf-a5a2-4b45-a040-ad223edeb914/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/BY-LAW-NO-2026-0089.pdf?language=en,2026-12-29
+Innisfil,ON,adult_prime,2025,2025-05-01,245.05,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Innisfil,ON,adult_nonprime,2025,2025-05-01,143.50,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Innisfil,ON,youth_prime,2025,2025-05-01,197.20,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Innisfil,ON,adult_prime,2026,2026-05-01,252.40,extra,posted,,https://innisfil.ca/media/file/by-law-057-24-signed,2027-01-01
+Innisfil,ON,adult_nonprime,2026,2026-05-01,147.80,extra,posted,,https://innisfil.ca/media/file/by-law-057-24-signed,2027-01-01
+Innisfil,ON,youth_prime,2026,2026-05-01,201.10,extra,posted,,https://innisfil.ca/media/file/by-law-057-24-signed,2027-01-01
+Innisfil,ON,adult_prime,2027,2027-05-01,265.00,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Innisfil,ON,adult_nonprime,2027,2027-05-01,155.20,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Innisfil,ON,youth_prime,2027,2027-05-01,211.20,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Innisfil,ON,adult_prime,2028,2028-05-01,278.30,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Innisfil,ON,adult_nonprime,2028,2028-05-01,163.00,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Innisfil,ON,youth_prime,2028,2028-05-01,221.80,extra,posted,,https://www.innisfil.ca/media/file/2027-2028-user-fees-charges-by-law,2027-01-01
+Kamloops,BC,adult_prime,2026,2026-01-01,246.87,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_nonprime,2026,2026-01-01,175.52,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,youth_prime,2026,2026-01-01,137.32,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_prime,2027,2027-01-01,253.04,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_nonprime,2027,2027-01-01,179.91,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,youth_prime,2027,2027-01-01,140.75,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_prime,2028,2028-01-01,259.37,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_nonprime,2028,2028-01-01,184.41,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,youth_prime,2028,2028-01-01,144.27,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_prime,2029,2029-01-01,265.85,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_nonprime,2029,2029-01-01,189.02,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,youth_prime,2029,2029-01-01,147.88,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_prime,2030,2030-01-01,272.50,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,adult_nonprime,2030,2030-01-01,193.74,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kamloops,BC,youth_prime,2030,2030-01-01,151.58,not stated,posted,,https://kamloops.civicweb.net/document/204231,2026-12-28
+Kingston,ON,adult_prime,2026,,329.07,extra,posted,,https://cityofkingston.ca/activities-and-recreation/rentals/ice-rinks-and-pools,2026-12-25
+Kingston,ON,adult_nonprime,2026,,198.32,extra,posted,,https://cityofkingston.ca/activities-and-recreation/rentals/ice-rinks-and-pools,2026-12-25
+Kingston,ON,youth_prime,2026,,253.58,extra,posted,,https://cityofkingston.ca/activities-and-recreation/rentals/ice-rinks-and-pools,2026-12-25
+Kingston,ON,adult_prime,2027,2027-01-02,338.94,extra,posted,,https://www.cityofkingston.ca/by-laws-and-animal-services/commonly-requested-by-laws/by-law-library/fees-and-charges-by-law,2026-12-28
+Kingston,ON,adult_nonprime,2027,2027-01-02,204.27,extra,posted,,https://www.cityofkingston.ca/by-laws-and-animal-services/commonly-requested-by-laws/by-law-library/fees-and-charges-by-law,2026-12-28
+Kingston,ON,youth_prime,2027,2027-01-02,261.19,extra,posted,,https://www.cityofkingston.ca/by-laws-and-animal-services/commonly-requested-by-laws/by-law-library/fees-and-charges-by-law,2026-12-28
+Lloydminster,AB,adult_prime,2026,2026-09-01,238.33,extra,posted,,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,adult_nonprime,2026,2026-09-01,188.33,extra,posted,,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,youth_prime,2026,2026-09-01,155.00,extra,posted,,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,youth_nonprime,2026,2026-09-01,122.38,extra,posted,,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,adult_prime,2027,2027-09-01,243.10,extra,posted,,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,adult_nonprime,2027,2027-09-01,192.14,extra,posted,,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,youth_prime,2027,2027-09-01,158.10,extra,posted,,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,youth_nonprime,2027,2027-09-01,124.76,extra,posted,,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,adult_prime,2028,2028-09-01,247.62,extra,posted,The city may change this in its yearly budget review.,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,adult_nonprime,2028,2028-09-01,195.86,extra,posted,The city may change this in its yearly budget review.,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,youth_prime,2028,2028-09-01,160.95,extra,posted,The city may change this in its yearly budget review.,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Lloydminster,AB,youth_nonprime,2028,2028-09-01,129.05,extra,posted,The city may change this in its yearly budget review.,https://www.lloydminster.ca/media/1kwjitgm/20-2025-fees-and-charges-bylaw.pdf,2026-12-28
+Midland,ON,adult_prime,2026,2026-05-01,216.88,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Midland,ON,adult_nonprime,2026,2026-05-01,177.19,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Midland,ON,youth_prime,2026,2026-05-01,177.19,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Midland,ON,adult_prime,2027,2027-05-01,221.22,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Midland,ON,adult_nonprime,2027,2027-05-01,180.73,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Midland,ON,youth_prime,2027,2027-05-01,180.73,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Midland,ON,adult_prime,2028,2028-05-01,225.64,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Midland,ON,adult_nonprime,2028,2028-05-01,184.35,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Midland,ON,youth_prime,2028,2028-05-01,184.35,not stated,posted,,https://www.midland.ca/media/vh5hlozo/fees-and-charges-bylaw_recreation-centre-schedule.pdf,2027-01-01
+Milton,ON,adult_prime,2025,2025-09-01,324.57,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,adult_nonprime,2025,2025-09-01,227.64,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,youth_prime,2025,2025-09-01,243.43,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,youth_nonprime,2025,2025-09-01,227.64,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,adult_prime,2026,2026-09-01,333.40,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,adult_nonprime,2026,2026-09-01,233.83,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,youth_prime,2026,2026-09-01,250.05,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,youth_nonprime,2026,2026-09-01,233.83,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,adult_prime,2027,2027-09-01,343.90,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,adult_nonprime,2027,2027-09-01,241.19,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,youth_prime,2027,2027-09-01,257.93,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Milton,ON,youth_nonprime,2027,2027-09-01,241.19,extra,posted,Everyone pays the same outside prime time.,https://milton.ca/media/lmoh4fmz/es-038-26_2026-user-fee-by-law-update.pdf,2026-12-28
+Mississauga,ON,adult_prime,2026,2026-05-01,331.50,extra,posted,,https://www.mississauga.ca/wp-content/uploads/2026/12/31160556/Schedule-E-2-Recreation-Rental-Rates-Effective-Date-May-1-2026-to-April-30-2027.pdf,2027-01-01
+Mississauga,ON,adult_nonprime,2026,2026-05-01,198.79,extra,posted,,https://www.mississauga.ca/wp-content/uploads/2026/12/31160556/Schedule-E-2-Recreation-Rental-Rates-Effective-Date-May-1-2026-to-April-30-2027.pdf,2027-01-01
+Mississauga,ON,adult_prime,2027,2027-05-01,344.76,extra,posted,,https://www.mississauga.ca/wp-content/uploads/2026/12/31160556/Schedule-E-2-Recreation-Rental-Rates-Effective-Date-May-1-2026-to-April-30-2027.pdf,2027-01-01
+Mississauga,ON,adult_nonprime,2027,2027-05-01,206.74,extra,posted,,https://www.mississauga.ca/wp-content/uploads/2026/12/31160556/Schedule-E-2-Recreation-Rental-Rates-Effective-Date-May-1-2026-to-April-30-2027.pdf,2027-01-01
+New Westminster,BC,adult_prime,2026,2026-01-01,334.52,extra,posted,,https://newwestcity.ca/parks-recreation/rent-facilities-fields-parks/arena-rentals,2027-01-01
+New Westminster,BC,adult_nonprime,2026,2026-01-01,167.62,extra,posted,,https://newwestcity.ca/parks-recreation/rent-facilities-fields-parks/arena-rentals,2027-01-01
+New Westminster,BC,youth_prime,2026,2026-01-01,100.24,extra,posted,,https://newwestcity.ca/parks-recreation/rent-facilities-fields-parks/arena-rentals,2027-01-01
+New Westminster,BC,youth_nonprime,2026,2026-01-01,50.24,extra,posted,,https://newwestcity.ca/parks-recreation/rent-facilities-fields-parks/arena-rentals,2027-01-01
+New Westminster,BC,adult_prime,2027,2027-01-01,351.19,extra,posted,,https://www.newwestcity.ca/media/file/bylaw-no-6673-2001,2027-01-01
+New Westminster,BC,adult_nonprime,2027,2027-01-01,175.95,extra,posted,,https://www.newwestcity.ca/media/file/bylaw-no-6673-2001,2027-01-01
+New Westminster,BC,youth_prime,2027,2027-01-01,105.24,extra,posted,,https://www.newwestcity.ca/media/file/bylaw-no-6673-2001,2027-01-01
+New Westminster,BC,youth_nonprime,2027,2027-01-01,52.86,extra,posted,,https://www.newwestcity.ca/media/file/bylaw-no-6673-2001,2027-01-01
+Newmarket,ON,adult_prime,2026,2026-01-01,232.48,extra,posted,,http://www.newmarket.ca/media/file/schedule-recreation-culture-fees-charges-2026,2027-01-01
+Newmarket,ON,adult_nonprime,2026,2026-01-01,155.81,extra,posted,,http://www.newmarket.ca/media/file/schedule-recreation-culture-fees-charges-2026,2027-01-01
+Newmarket,ON,youth_prime,2026,2026-01-01,199.85,extra,posted,,http://www.newmarket.ca/media/file/schedule-recreation-culture-fees-charges-2026,2027-01-01
+Newmarket,ON,youth_nonprime,2026,2026-01-01,144.83,extra,posted,,http://www.newmarket.ca/media/file/schedule-recreation-culture-fees-charges-2026,2027-01-01
+Newmarket,ON,adult_prime,2027,2027-01-01,236.82,extra,posted,,https://www.newmarket.ca/media/file/2027-recreation-culture-services-fees-charges,2027-01-01
+Newmarket,ON,adult_nonprime,2027,2027-01-01,158.63,extra,posted,,https://www.newmarket.ca/media/file/2027-recreation-culture-services-fees-charges,2027-01-01
+Newmarket,ON,youth_prime,2027,2027-01-01,203.55,extra,posted,,https://www.newmarket.ca/media/file/2027-recreation-culture-services-fees-charges,2027-01-01
+Newmarket,ON,youth_nonprime,2027,2027-01-01,147.43,extra,posted,,https://www.newmarket.ca/media/file/2027-recreation-culture-services-fees-charges,2027-01-01
+Norfolk County,ON,adult_prime,2026,,231.00,extra,posted,,https://norfolkcounty.ca/recreation-culture-and-events/facility-rentals/ice-rentals,2027-01-01
+Norfolk County,ON,adult_nonprime,2026,,165.00,extra,posted,,https://norfolkcounty.ca/recreation-culture-and-events/facility-rentals/ice-rentals,2027-01-01
+Norfolk County,ON,adult_prime,2027,2027-04-01,238.00,extra,posted,,https://www.norfolkcounty.ca/council-administration-and-government/budget-fees-and-finances/user-fees/,2027-01-01
+Norfolk County,ON,adult_nonprime,2027,2027-04-01,170.00,extra,posted,,https://www.norfolkcounty.ca/council-administration-and-government/budget-fees-and-finances/user-fees/,2027-01-01
+Oakville,ON,adult_prime,2025,,372.90,extra,posted,,https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,adult_nonprime,2025,,270.66,extra,posted,,https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,youth_prime,2025,,245.85,extra,posted,Youth price is for the town's core youth groups.,https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,youth_nonprime,2025,,189.69,extra,posted,Youth price is for the town's core youth groups.,https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,adult_prime,2026,,385.95,extra,posted,,https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,adult_nonprime,2026,,280.14,extra,posted,,https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,youth_prime,2026,,254.46,extra,posted,Youth price is for the town's core youth groups.,https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,youth_nonprime,2026,,196.33,extra,posted,Youth price is for the town's core youth groups.,https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,adult_prime,2027,,397.53,extra,proposed,"The budget table says September 2027, with no day.",https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,adult_nonprime,2027,,288.54,extra,proposed,"The budget table says September 2027, with no day.",https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,youth_prime,2027,,262.09,extra,proposed,"Youth price is for the town's core youth groups. The budget table says September 2027, with no day.",https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Oakville,ON,youth_nonprime,2027,,202.22,extra,proposed,"Youth price is for the town's core youth groups. The budget table says September 2027, with no day.",https://www.oakville.ca/getmedia/1b4566bc-8fb7-4b08-97f3-c957c3304ed9/2027-budget-rates-fees-rec-culture-facility-rentals.pdf,2026-12-28
+Okotoks,AB,adult_prime,2026,,275.50,extra,posted,,https://pub-okotoks.escribemeetings.com/filestream.ashx?DocumentId=30855,2026-12-25
+Okotoks,AB,adult_nonprime,2026,,172.75,extra,posted,,https://pub-okotoks.escribemeetings.com/filestream.ashx?DocumentId=30855,2026-12-25
+Okotoks,AB,youth_prime,2026,,187.00,extra,posted,,https://pub-okotoks.escribemeetings.com/filestream.ashx?DocumentId=30855,2026-12-25
+Okotoks,AB,youth_nonprime,2026,,122.00,extra,posted,,https://pub-okotoks.escribemeetings.com/filestream.ashx?DocumentId=30855,2026-12-25
+Okotoks,AB,adult_prime,2027,2027-09-01,282.50,extra,posted,,https://pub-okotoks.escribemeetings.com/filestream.ashx?DocumentId=30855,2027-01-01
+Okotoks,AB,adult_nonprime,2027,2027-09-01,177.25,extra,posted,,https://pub-okotoks.escribemeetings.com/filestream.ashx?DocumentId=30855,2027-01-01
+Okotoks,AB,youth_prime,2027,2027-09-01,191.75,extra,posted,,https://pub-okotoks.escribemeetings.com/filestream.ashx?DocumentId=30855,2027-01-01
+Okotoks,AB,youth_nonprime,2027,2027-09-01,125.25,extra,posted,,https://pub-okotoks.escribemeetings.com/filestream.ashx?DocumentId=30855,2027-01-01
+Orangeville,ON,adult_prime,2026,2026-06-01,252.41,extra,posted,,https://www.orangeville.ca/wp-content/uploads/2026/10/2026-Consolidated-Fees-and-Charges-2025-072.pdf,2027-01-01
+Orangeville,ON,adult_nonprime,2026,2026-06-01,126.20,extra,posted,,https://www.orangeville.ca/wp-content/uploads/2026/10/2026-Consolidated-Fees-and-Charges-2025-072.pdf,2027-01-01
+Orangeville,ON,youth_prime,2026,2026-06-01,201.92,extra,posted,,https://www.orangeville.ca/wp-content/uploads/2026/10/2026-Consolidated-Fees-and-Charges-2025-072.pdf,2027-01-01
+Orangeville,ON,adult_prime,2027,2027-06-01,257.45,extra,posted,,https://www.orangeville.ca/wp-content/uploads/2026/12/By-law-2026-065.pdf,2027-01-01
+Orangeville,ON,adult_nonprime,2027,2027-06-01,133.78,extra,posted,,https://www.orangeville.ca/wp-content/uploads/2026/12/By-law-2026-065.pdf,2027-01-01
+Orangeville,ON,youth_prime,2027,2027-06-01,205.96,extra,posted,,https://www.orangeville.ca/wp-content/uploads/2026/12/By-law-2026-065.pdf,2027-01-01
+Orillia,ON,adult_prime,2025,,268.74,extra,posted,The by-law calls it the current fee before 1 May 2026 and gives no start date.,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,adult_nonprime,2025,,166.22,extra,posted,The by-law calls it the current fee before 1 May 2026 and gives no start date.,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,youth_prime,2025,,190.84,extra,posted,The by-law calls it the current fee before 1 May 2026 and gives no start date.,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,youth_nonprime,2025,,108.93,extra,posted,The by-law calls it the current fee before 1 May 2026 and gives no start date.,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,adult_prime,2026,2026-05-01,282.18,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,adult_nonprime,2026,2026-05-01,174.53,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,youth_prime,2026,2026-05-01,200.38,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,youth_nonprime,2026,2026-05-01,114.38,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,adult_prime,2027,2027-05-01,296.29,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,adult_nonprime,2027,2027-05-01,183.26,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,youth_prime,2027,2027-05-01,210.40,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,youth_nonprime,2027,2027-05-01,120.10,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,adult_prime,2028,2028-05-01,311.10,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,adult_nonprime,2028,2028-05-01,192.42,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,youth_prime,2028,2028-05-01,220.92,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Orillia,ON,youth_nonprime,2028,2028-05-01,126.10,extra,posted,,https://orillia.civicweb.net/document/310451/,2026-12-28
+Owen Sound,ON,adult_prime,2026,2026-09-01,238.98,extra,posted,,https://www.owensound.ca/recreation-culture/recreation-and-programs/arenas-and-skating/ice-rentals,2027-01-01
+Owen Sound,ON,adult_nonprime,2026,2026-09-01,170.61,extra,posted,,https://www.owensound.ca/recreation-culture/recreation-and-programs/arenas-and-skating/ice-rentals,2027-01-01
+Owen Sound,ON,youth_prime,2026,2026-09-01,203.12,extra,posted,,https://www.owensound.ca/recreation-culture/recreation-and-programs/arenas-and-skating/ice-rentals,2027-01-01
+Owen Sound,ON,youth_nonprime,2026,2026-09-01,119.42,extra,posted,,https://www.owensound.ca/recreation-culture/recreation-and-programs/arenas-and-skating/ice-rentals,2027-01-01
+Owen Sound,ON,adult_prime,2027,2027-09-01,246.15,extra,posted,,https://www.owensound.ca/media/eghh3zgx/2026-067-2026-fees-and-charges-by-law-consolidated.pdf,2027-01-01
+Owen Sound,ON,adult_nonprime,2027,2027-09-01,175.73,extra,posted,,https://www.owensound.ca/media/eghh3zgx/2026-067-2026-fees-and-charges-by-law-consolidated.pdf,2027-01-01
+Owen Sound,ON,youth_prime,2027,2027-09-01,209.21,extra,posted,,https://www.owensound.ca/media/eghh3zgx/2026-067-2026-fees-and-charges-by-law-consolidated.pdf,2027-01-01
+Owen Sound,ON,youth_nonprime,2027,2027-09-01,123.00,extra,posted,,https://www.owensound.ca/media/eghh3zgx/2026-067-2026-fees-and-charges-by-law-consolidated.pdf,2027-01-01
+Owen Sound,ON,adult_prime,2028,2028-09-01,253.53,extra,posted,,https://www.owensound.ca/media/eghh3zgx/2026-067-2026-fees-and-charges-by-law-consolidated.pdf,2027-01-01
+Owen Sound,ON,adult_nonprime,2028,2028-09-01,181.00,extra,posted,,https://www.owensound.ca/media/eghh3zgx/2026-067-2026-fees-and-charges-by-law-consolidated.pdf,2027-01-01
+Owen Sound,ON,youth_prime,2028,2028-09-01,215.49,extra,posted,,https://www.owensound.ca/media/eghh3zgx/2026-067-2026-fees-and-charges-by-law-consolidated.pdf,2027-01-01
+Owen Sound,ON,youth_nonprime,2028,2028-09-01,126.69,extra,posted,,https://www.owensound.ca/media/eghh3zgx/2026-067-2026-fees-and-charges-by-law-consolidated.pdf,2027-01-01
+Penticton,BC,adult_prime,2026,2026-04-01,196.39,extra,posted,,https://penticton.ca/parks-recreation/facility-hours-rates-bookings/ice-skating,2027-01-01
+Penticton,BC,adult_prime,2027,2027-04-01,200.51,extra,posted,,https://penticton.ca/sites/default/files/uploads/bylaws/2014-07%20Fees%20and%20Charges%20Bylaw%20-%20CONSOLIDATED%20PACKAGE%20-%20October%202026_1.pdf,2027-01-01
+Port Colborne,ON,adult_prime,2025,,258.77,included,posted,,https://www.portcolborne.ca/2026%20Rates%20and%20Fees/Schedule%20D%20-%20Vale%20Health%20and%20Wellness%20Centre.pdf,2026-12-28
+Port Colborne,ON,adult_nonprime,2025,,155.94,included,posted,,https://www.portcolborne.ca/2026%20Rates%20and%20Fees/Schedule%20D%20-%20Vale%20Health%20and%20Wellness%20Centre.pdf,2026-12-28
+Port Colborne,ON,youth_prime,2025,,175.15,included,posted,,https://www.portcolborne.ca/2026%20Rates%20and%20Fees/Schedule%20D%20-%20Vale%20Health%20and%20Wellness%20Centre.pdf,2026-12-28
+Port Colborne,ON,youth_nonprime,2025,,113.00,included,posted,,https://www.portcolborne.ca/2026%20Rates%20and%20Fees/Schedule%20D%20-%20Vale%20Health%20and%20Wellness%20Centre.pdf,2026-12-28
+Port Colborne,ON,adult_prime,2026,,260.00,included,posted,,https://www.portcolborne.ca/2026%20Rates%20and%20Fees/Schedule%20D%20-%20Vale%20Health%20and%20Wellness%20Centre.pdf,2026-12-28
+Port Colborne,ON,adult_nonprime,2026,,156.00,included,posted,,https://www.portcolborne.ca/2026%20Rates%20and%20Fees/Schedule%20D%20-%20Vale%20Health%20and%20Wellness%20Centre.pdf,2026-12-28
+Port Colborne,ON,youth_prime,2026,,178.00,included,posted,,https://www.portcolborne.ca/2026%20Rates%20and%20Fees/Schedule%20D%20-%20Vale%20Health%20and%20Wellness%20Centre.pdf,2026-12-28
+Port Colborne,ON,youth_nonprime,2026,,115.00,included,posted,,https://www.portcolborne.ca/2026%20Rates%20and%20Fees/Schedule%20D%20-%20Vale%20Health%20and%20Wellness%20Centre.pdf,2026-12-28
+Sault Ste. Marie,ON,adult_prime,2026,,220.00,included,posted,,https://gflgardens.ca/Arena/Ice-Rentals.aspx,2027-01-01
+Sault Ste. Marie,ON,youth_prime,2026,,200.00,included,posted,,https://gflgardens.ca/Arena/Ice-Rentals.aspx,2027-01-01
+Sault Ste. Marie,ON,adult_prime,2027,2027-01-01,230.00,included,posted,,https://saultstemarie.ca/wp-content/uploads/2026/12/2027-User-Fees.pdf,2027-01-01
+Sault Ste. Marie,ON,youth_prime,2027,2027-01-01,210.00,included,posted,,https://saultstemarie.ca/wp-content/uploads/2026/12/2027-User-Fees.pdf,2027-01-01
+Spruce Grove,AB,adult_prime,2026,2026-09-01,257.50,not stated,posted,,https://sprucegrove.org/media/9223/fees-and-charges-september-1-2026-august-31-2027.pdf,2027-01-01
+Spruce Grove,AB,adult_nonprime,2026,2026-09-01,134.68,not stated,posted,,https://sprucegrove.org/media/9223/fees-and-charges-september-1-2026-august-31-2027.pdf,2027-01-01
+Spruce Grove,AB,youth_prime,2026,2026-09-01,153.85,not stated,posted,,https://sprucegrove.org/media/9223/fees-and-charges-september-1-2026-august-31-2027.pdf,2027-01-01
+Spruce Grove,AB,youth_nonprime,2026,2026-09-01,83.11,not stated,posted,,https://sprucegrove.org/media/9223/fees-and-charges-september-1-2026-august-31-2027.pdf,2027-01-01
+Spruce Grove,AB,adult_prime,2027,2027-09-01,265.23,not stated,posted,,https://connect.sprucegrove.org/media/9935/fees-and-charges-september-1-2027-august-31-2028.pdf,2027-01-01
+Spruce Grove,AB,adult_nonprime,2027,2027-09-01,145.45,not stated,posted,,https://connect.sprucegrove.org/media/9935/fees-and-charges-september-1-2027-august-31-2028.pdf,2027-01-01
+Spruce Grove,AB,youth_prime,2027,2027-09-01,153.85,not stated,posted,,https://connect.sprucegrove.org/media/9935/fees-and-charges-september-1-2027-august-31-2028.pdf,2027-01-01
+Spruce Grove,AB,youth_nonprime,2027,2027-09-01,89.75,not stated,posted,,https://connect.sprucegrove.org/media/9935/fees-and-charges-september-1-2027-august-31-2028.pdf,2027-01-01
+St. Catharines,ON,adult_prime,2026,,268.30,included,posted,,https://www.stcatharines.ca/recreation-and-leisure/arenas-and-ice-rinks/arena-and-ice-rentals,2026-12-25
+St. Catharines,ON,adult_nonprime,2026,,161.55,included,posted,,https://www.stcatharines.ca/recreation-and-leisure/arenas-and-ice-rinks/arena-and-ice-rentals,2026-12-25
+St. Catharines,ON,youth_prime,2026,,221.15,included,posted,,https://www.stcatharines.ca/recreation-and-leisure/arenas-and-ice-rinks/arena-and-ice-rentals,2026-12-25
+St. Catharines,ON,youth_nonprime,2026,,100.70,included,posted,,https://www.stcatharines.ca/recreation-and-leisure/arenas-and-ice-rinks/arena-and-ice-rentals,2026-12-25
+St. Catharines,ON,adult_prime,2027,2027-04-01,274.73,included,posted,,https://www.stcatharines.ca/media/4dpjm1u0/rates-and-fees-by-law-2026-113.pdf,2026-12-28
+St. Catharines,ON,adult_nonprime,2027,2027-04-01,165.30,included,posted,,https://www.stcatharines.ca/media/4dpjm1u0/rates-and-fees-by-law-2026-113.pdf,2026-12-28
+St. Catharines,ON,youth_prime,2027,2027-04-01,226.40,included,posted,,https://www.stcatharines.ca/media/4dpjm1u0/rates-and-fees-by-law-2026-113.pdf,2026-12-28
+St. Catharines,ON,youth_nonprime,2027,2027-04-01,102.94,included,posted,,https://www.stcatharines.ca/media/4dpjm1u0/rates-and-fees-by-law-2026-113.pdf,2026-12-28
+St. Thomas,ON,adult_prime,2026,2026-04-01,283.48,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+St. Thomas,ON,adult_nonprime,2026,2026-04-01,161.09,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+St. Thomas,ON,youth_prime,2026,2026-04-01,209.68,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+St. Thomas,ON,adult_prime,2027,2027-04-01,297.66,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+St. Thomas,ON,adult_nonprime,2027,2027-04-01,169.15,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+St. Thomas,ON,youth_prime,2027,2027-04-01,220.16,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+St. Thomas,ON,adult_prime,2028,2028-04-01,312.54,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+St. Thomas,ON,adult_nonprime,2028,2028-04-01,177.61,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+St. Thomas,ON,youth_prime,2028,2028-04-01,231.17,included,posted,"The city's list calls every year's price proposed, including the one in force.",https://www.stthomas.ca/media/u1qnc2k5/rates-fees-2026-2028.pdf,2026-12-28
+Temiskaming Shores,ON,adult_prime,2025,,150.03,extra,posted,,https://temiskamingshores.ca/media/it0nhqso/by-law-no2024-121-recreation-fees.pdf,2027-01-01
+Temiskaming Shores,ON,adult_nonprime,2025,,87.87,extra,posted,,https://temiskamingshores.ca/media/it0nhqso/by-law-no2024-121-recreation-fees.pdf,2027-01-01
+Temiskaming Shores,ON,youth_prime,2025,,107.16,extra,posted,,https://temiskamingshores.ca/media/it0nhqso/by-law-no2024-121-recreation-fees.pdf,2027-01-01
+Temiskaming Shores,ON,adult_prime,2026,,153.03,extra,posted,,https://temiskamingshores.ca/recreation-and-culture/arenas,2027-01-01
+Temiskaming Shores,ON,adult_nonprime,2026,,89.63,extra,posted,,https://temiskamingshores.ca/recreation-and-culture/arenas,2027-01-01
+Temiskaming Shores,ON,youth_prime,2026,,109.30,extra,posted,,https://temiskamingshores.ca/recreation-and-culture/arenas,2027-01-01
+Temiskaming Shores,ON,adult_prime,2027,,156.09,extra,posted,,https://temiskamingshores.ca/media/it0nhqso/by-law-no2024-121-recreation-fees.pdf,2027-01-01
+Temiskaming Shores,ON,adult_nonprime,2027,,91.42,extra,posted,,https://temiskamingshores.ca/media/it0nhqso/by-law-no2024-121-recreation-fees.pdf,2027-01-01
+Temiskaming Shores,ON,youth_prime,2027,,111.49,extra,posted,,https://temiskamingshores.ca/media/it0nhqso/by-law-no2024-121-recreation-fees.pdf,2027-01-01
+Timmins,ON,adult_prime,2025,2025-04-01,162.40,extra,posted,Includes the 1.5% surcharge.,https://timmins.civicweb.net/document/205957/2025-9260.pdf?handle=A2B0BA27D8A744FE81D514EA9D288C48,2027-01-01
+Timmins,ON,adult_nonprime,2025,2025-04-01,131.95,extra,posted,Includes the 1.5% surcharge.,https://timmins.civicweb.net/document/205957/2025-9260.pdf?handle=A2B0BA27D8A744FE81D514EA9D288C48,2027-01-01
+Timmins,ON,adult_prime,2026,2026-04-01,167.27,extra,posted,,https://timmins.ca/our_services/recreation_services/indoor_facilities_and_rentals/ice_rentals,2027-01-01
+Timmins,ON,adult_nonprime,2026,2026-04-01,135.91,extra,posted,,https://timmins.ca/our_services/recreation_services/indoor_facilities_and_rentals/ice_rentals,2027-01-01
+Timmins,ON,adult_prime,2027,2027-04-01,172.29,extra,posted,,https://timmins.civicweb.net/document/205957/2025-9260.pdf?handle=A2B0BA27D8A744FE81D514EA9D288C48,2027-01-01
+Timmins,ON,adult_nonprime,2027,2027-04-01,139.99,extra,posted,,https://timmins.civicweb.net/document/205957/2025-9260.pdf?handle=A2B0BA27D8A744FE81D514EA9D288C48,2027-01-01
+Timmins,ON,adult_prime,2028,2028-04-01,177.46,extra,posted,Includes the 1.5% surcharge.,https://timmins.civicweb.net/document/205957/2025-9260.pdf?handle=A2B0BA27D8A744FE81D514EA9D288C48,2027-01-01
+Timmins,ON,adult_nonprime,2028,2028-04-01,144.19,extra,posted,Includes the 1.5% surcharge.,https://timmins.civicweb.net/document/205957/2025-9260.pdf?handle=A2B0BA27D8A744FE81D514EA9D288C48,2027-01-01
+Timmins,ON,adult_prime,2029,2029-04-01,182.78,extra,posted,Includes the 1.5% surcharge.,https://timmins.civicweb.net/document/205957/2025-9260.pdf?handle=A2B0BA27D8A744FE81D514EA9D288C48,2027-01-01
+Timmins,ON,adult_nonprime,2029,2029-04-01,148.51,extra,posted,Includes the 1.5% surcharge.,https://timmins.civicweb.net/document/205957/2025-9260.pdf?handle=A2B0BA27D8A744FE81D514EA9D288C48,2027-01-01
+Waterloo,ON,adult_prime,2026,2026-09-01,290.60,extra,posted,For 50 minutes.,http://www.waterloo.ca/media/zeqjquvr/fees-and-charges-bylaw.pdf,2026-12-28
+Waterloo,ON,adult_nonprime,2026,2026-09-01,171.07,extra,posted,For 50 minutes.,http://www.waterloo.ca/media/zeqjquvr/fees-and-charges-bylaw.pdf,2026-12-28
+Waterloo,ON,adult_prime,2027,2027-09-01,308.04,extra,posted,For 50 minutes.,http://www.waterloo.ca/media/zeqjquvr/fees-and-charges-bylaw.pdf,2026-12-28
+Waterloo,ON,adult_nonprime,2027,2027-09-01,181.33,extra,posted,For 50 minutes.,http://www.waterloo.ca/media/zeqjquvr/fees-and-charges-bylaw.pdf,2026-12-28
+Welland,ON,adult_prime,2026,,231.46,included,posted,Includes HST and the arena surcharge.,https://welland.ca/community-and-recreation/learn-and-play/skating-and-welland-arenas,2026-12-28
+Welland,ON,adult_nonprime,2026,,127.50,included,posted,Includes HST and the arena surcharge.,https://welland.ca/community-and-recreation/learn-and-play/skating-and-welland-arenas,2026-12-28
+Welland,ON,youth_prime,2026,,186.26,included,posted,Includes HST and the arena surcharge. Minor hockey and figure skating.,https://welland.ca/community-and-recreation/learn-and-play/skating-and-welland-arenas,2026-12-28
+Welland,ON,adult_prime,2027,,241.82,included,posted,Includes HST and the arena surcharge. The arena page shows this price now. The city's fee list starts it on 1 September 2027.,https://welland.ca/community-and-recreation/learn-and-play/skating-and-welland-arenas,2027-01-01
+Welland,ON,adult_nonprime,2027,,134.47,included,posted,Includes HST and the arena surcharge. The arena page shows this price now. The city's fee list starts it on 1 September 2027.,https://welland.ca/community-and-recreation/learn-and-play/skating-and-welland-arenas,2027-01-01
+Welland,ON,youth_prime,2027,2027-09-01,194.36,included,posted,Includes HST and the arena surcharge. Minor hockey and figure skating.,https://welland.ca/community-and-recreation/learn-and-play/skating-and-welland-arenas,2027-01-01
+Welland,ON,youth_nonprime,2027,2027-09-01,129.95,included,posted,Includes HST and the arena surcharge. Minor hockey and figure skating.,https://welland.ca/community-and-recreation/learn-and-play/skating-and-welland-arenas,2027-01-01
+Woodstock,ON,adult_prime,2026,,240.00,included,posted,,https://www.cityofwoodstock.ca/recreation-culture/facility-rentals/arena-rentals,2026-12-25
+Woodstock,ON,adult_nonprime,2026,,171.00,included,posted,,https://www.cityofwoodstock.ca/recreation-culture/facility-rentals/arena-rentals,2026-12-25
+Woodstock,ON,adult_prime,2027,2027-05-01,250.00,included,posted,,https://www.cityofwoodstock.ca/media/1yrbevzo/website-chapter-330-fee-by-law-combinded-jan-2027.pdf,2026-12-28
+Woodstock,ON,adult_nonprime,2027,2027-05-01,171.00,included,posted,,https://www.cityofwoodstock.ca/media/1yrbevzo/website-chapter-330-fee-by-law-combinded-jan-2027.pdf,2026-12-28
+Yellowknife,NT,adult_prime,2026,2026-09-01,231.25,extra,posted,,https://yellowknife.ca/facility-rentals/arena-rental-fees,2027-01-01
+Yellowknife,NT,adult_nonprime,2026,2026-09-01,174.00,extra,posted,,https://yellowknife.ca/facility-rentals/arena-rental-fees,2027-01-01
+Yellowknife,NT,youth_prime,2026,2026-09-01,115.75,extra,posted,,https://yellowknife.ca/facility-rentals/arena-rental-fees,2027-01-01
+Yellowknife,NT,youth_nonprime,2026,2026-09-01,86.75,extra,posted,,https://yellowknife.ca/facility-rentals/arena-rental-fees,2027-01-01
+Yellowknife,NT,adult_prime,2027,2027-09-01,242.75,extra,posted,,https://www.yellowknife.ca/sites/default/files/2026-12/Consolidation%20By-law%20No.%204436.pdf,2027-01-01
+Yellowknife,NT,adult_nonprime,2027,2027-09-01,179.25,extra,posted,,https://www.yellowknife.ca/sites/default/files/2026-12/Consolidation%20By-law%20No.%204436.pdf,2027-01-01
+Yellowknife,NT,youth_prime,2027,2027-09-01,119.25,extra,posted,,https://www.yellowknife.ca/sites/default/files/2026-12/Consolidation%20By-law%20No.%204436.pdf,2027-01-01
+Yellowknife,NT,youth_nonprime,2027,2027-09-01,89.25,extra,posted,,https://www.yellowknife.ca/sites/default/files/2026-12/Consolidation%20By-law%20No.%204436.pdf,2027-01-01
